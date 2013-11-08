@@ -24,3 +24,6 @@ Use topics instead of a service, because goal and path can easily be displayed i
 ### path_follower
 Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Controls the robot to follow this path and report back to path_control.
 Before driving, the path is checked with the map. If there is an obstacle on the path, report back to path_control, which will decide how to handle the obstacle, depending on the mode, set by High Level.
+
+### path_msgs
+Bundles all message definitions, needed by the packages listed above.
