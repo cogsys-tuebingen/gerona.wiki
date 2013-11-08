@@ -3,8 +3,8 @@ A bundle of packages that provides functionality for path-based navigation. Inpu
 
 ## Structure
 Four separate packages:
-* **path_control** - Gets goal from high level control and handles everything.
-* **path_planner** - Plans a path to the goal, using a given map.
-* **path_follower** - Gets the path and controls the robot to follow it.
-* **path_msgs** - Contains all the messages needed in this bundle
+1. **path_control** - Gets goal from high level control and handles everything.
+2. **path_planner** - Plans a path to the goal, using a given map.
+3. **path_follower** - Gets the path and controls the robot to follow it.
+4. **path_msgs** - Contains all the messages needed in this bundle
 
