@@ -3,4 +3,4 @@ Outdoor / Navigation - Home
 
 Content
 ------------
-* Path planning and execution
+* [Navigation with paths](path-navigation)
