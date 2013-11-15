@@ -11,7 +11,7 @@ Four separate packages:
 ![image](https://gitlab.cs.uni-tuebingen.de/files/note/2/path-navigation_structure.png)
 
 ### path_control
-This is the controller of the whole process. The high level controller (= any program that want's to move the robot) communicates only with this node. High Level sends a goal point using an [action](http://wiki.ros.org/actionlib) to path_control, which handles path planning and execution.
+This is the controller of the whole process. The high level controller (= any program that wants to move the robot) communicates only with this node. High Level sends a goal point using an [action](http://wiki.ros.org/actionlib) to path_control, which handles path planning and execution.
 Together with the goal, a *mode* can be set, which defines how to handle unexpected obstacles:
 
  * abort: Stop moving, drop path and goal and report to High Level.
