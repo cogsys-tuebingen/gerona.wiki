@@ -8,7 +8,7 @@ Four separate packages:
 **path_follower** - Gets the path and controls the robot to follow it.
 **path_msgs** - Contains all the messages needed in this bundle
 
-<div align="center">
+<div style="text-align:center">
 ![image](https://gitlab.cs.uni-tuebingen.de/files/note/2/path-navigation_structure.png)
 </div>
 
