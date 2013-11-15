@@ -8,9 +8,9 @@ Four separate packages:
 **path_follower** - Gets the path and controls the robot to follow it.
 **path_msgs** - Contains all the messages needed in this bundle
 
-<center>
+<div align="center">
 ![image](https://gitlab.cs.uni-tuebingen.de/files/note/2/path-navigation_structure.png)
-</center>
+</div>
 
 ### path_control
 This is the controller of the whole process. The high level controller (= any program that wants to move the robot) communicates only with this node. High Level sends a goal point using an [action](http://wiki.ros.org/actionlib) to path_control, which handles path planning and execution.
