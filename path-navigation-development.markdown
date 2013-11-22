@@ -3,4 +3,4 @@ There are two cases:
 2. Unexpected path on path-topic
 
 ### Case 1
-![image](https://gitlab.cs.uni-tuebingen.de/files/note/3/navigation_highlevel_sd.svg)
+![image](https://gitlab.cs.uni-tuebingen.de/files/note/4/navigation_highlevel_sd.svg)
