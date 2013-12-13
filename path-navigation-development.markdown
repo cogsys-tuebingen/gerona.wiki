@@ -19,3 +19,9 @@ Some questions that occur in this case:
 * Paths of this case should also be executed with abort-mode (stop if path is not drivable; no replanning)?!
 * If an unexpected path is received while there is a running action, do not abort the action, but drop the path (case 1 has priority).
 * What shall be done if high level sends an goal while an unexpected path is executed? -> abort execution, case 1 has always priority.
+
+### Some notes
+First, I intended to design the controller in a way that it can handle new goals, aborting the current one, that are send from another client (mainly to cover the case when the client crashes and restarts for some reason). This, however, seems to be very problematic, so I decided, at least for the moment, to ignore new goals from other clients, while a goal is proceeded.
+
+The problem with multiple clients is the following: Suppose there are two clients A and B. A sends a goal to the server, which starts to execute this goal. If A sends another goal before the first goal is done, this first goal is automatically preempted, so both isPreemptRequested() and isNewGoalAvailable(). There is no need to explicitly check for new goals, as the preempt will abort the callback and then the new goal is automatically started (It would be possible to accept the new goal without aborting the execution of the current callback (thus, simply "changing" the goal), but this is not necessary here).
+If, however, B sends a goal while the server sill executes A's goal, there will be no automatic preemption (isNewGoalAvailable() = true, but isPreemptRequested() = false), which causes some problems with the server's state-machine (_ERROR: To transition to a succeeded state, the goal must be in a preempting or active state, it is currently in state: 2_). I was not able to figure out how to handle this case correctly so I decided to ignore this case for the moment (it should not be really relevant at all).
