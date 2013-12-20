@@ -14,6 +14,8 @@ As path_control receives the path from path_planner on a regular topic, it is po
 
 ![Sequence Diagram Case 2](https://gitlab.cs.uni-tuebingen.de/files/note/6/navigation_unexpected_path_sd.png)
 
+**Note:** There is a little change to this sequence diagram in the actual implementation: As the controller itself makes (at least at the current state) no use of the feedback, it does not subscribe for it. Thus the follower only sends the final result.
+
 Some questions that occur in this case:
 
 * Paths of this case should also be executed with abort-mode (stop if path is not drivable; no replanning)?!
@@ -21,7 +23,11 @@ Some questions that occur in this case:
 * What shall be done if high level sends an goal while an unexpected path is executed? -> abort execution, case 1 has always priority.
 
 ### Some notes
-First, I intended to design the controller in a way that it can handle new goals, aborting the current one, that are send from another client (mainly to cover the case when the client crashes and restarts for some reason). This, however, seems to be very problematic, so I decided, at least for the moment, to ignore new goals from other clients, while a goal is proceeded.
 
-The problem with multiple clients is the following: Suppose there are two clients A and B. A sends a goal to the server, which starts to execute this goal. If A sends another goal before the first goal is done, this first goal is automatically preempted, so both isPreemptRequested() and isNewGoalAvailable(). There is no need to explicitly check for new goals, as the preempt will abort the callback and then the new goal is automatically started (It would be possible to accept the new goal without aborting the execution of the current callback (thus, simply "changing" the goal), but this is not necessary here).
-If, however, B sends a goal while the server sill executes A's goal, there will be no automatic preemption (isNewGoalAvailable() = true, but isPreemptRequested() = false), which causes some problems with the server's state-machine ( _ERROR: To transition to a succeeded state, the goal must be in a preempting or active state, it is currently in state: 2_ ). I was not able to figure out how to handle this case correctly so I decided to ignore this case for the moment (it should not be really relevant at all).
+#### Multiple Clients
+First, I intended to design the controller in a way that it can handle new goals, aborting the current one, that are send from another client (mainly to cover the case when the client crashes and restarts for some reason). There were some problems with that and I do not yet completely understand what actionlib is doing in this case.
+This are my observations so far: Suppose there are two clients A and B. A sends a goal to the server, which starts to execute this goal. If A sends another goal before the first goal is done, this first goal is automatically preempted, so both isPreemptRequested() and isNewGoalAvailable(). There is no need to explicitly check for new goals, as the preempt will abort the callback and then the new goal is automatically started (It would be possible to accept the new goal without aborting the execution of the current callback (thus, simply "changing" the goal), but this is not necessary here).
+Unclear is the case if B sends a goal while the server sill executes A's goal. It seemed that there is no automatic preemption (isNewGoalAvailable() = true, but isPreemptRequested() = false), but after the fix of an other problem (see below) it is working now nonetheless.
+So it seems that everything is fine now. (Anyway the case of two clients should not happen in practice, as there might be other problems)
+
+There was an error with the server's state-machine ( _ERROR: To transition to a succeeded state, the goal must be in a preempting or active state, it is currently in state: 2_ ) of which I though it was caused by the multiple clients. The real problem, however, was that the two actions (highlevel to control / control to follower) where not properly coordinated. **It is very important that the follow_path action is finished, before the navigate_to_goal action finishes.**
