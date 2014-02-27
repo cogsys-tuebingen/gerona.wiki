@@ -24,4 +24,4 @@ Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Con
 | ~pid/ki | double | 0.001 | |
 | ~pid/i_max | double | 0.0 | |
 | ~pid/delta_max | double | 30.0 | |
-| ~pid/e_max | 0.10 | |
+| ~pid/e_max | double | 0.10 | |
