@@ -7,6 +7,7 @@ The regular way to use the navigation packages is to send a goal via action to p
 
 Regularly the controller is sending goals to the [path planner](path_planner) via topics and is then waiting for the response (which is then an _expected path_). If the planner or any other node sends a path on this topic, while the controller is not waiting for a response, this _unexpected path_ is executed anyhow.
 This gives a simple way to use the navigation package even if actions are not feasible. Instead of sending an action to the controller, one can send the goal via topic directly to the planner, which will send the resulting path to the controller. But be aware that not the full functionality can be used this way. It is, for example, not possible to set different velocities for each goal and the controller can not send any feedback during path execution.
+Another disadvantage is, that this way, the path execution is not automatically stopped, when a new goal is send. This means, that the robot will continue to follow the old path, while the new path is computed (which can take a few seconds)!
 
 Note, that goals send via action have always priority to such unexpected paths. This means that unexpected paths are ignored, while an action-goal is in execution.
 
