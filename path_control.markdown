@@ -13,7 +13,16 @@ Note, that goals send via action have always priority to such unexpected paths. 
 
 ## Parameters
 | Name | Type | Default | Description |
-| -------- | -------- | -------- | -------- |
+| -------- | -------- | ---------- | ---------------- |
 | ~nonaction_velocity | float | 0.5 | Velocity which is used, if the controller receives an _unexpected path_ (see section _Unexpected Paths_). **This parameter has no meaning, when using actions.** |
 
 ## Topics
+### subscribes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| /path | nav_msgs::Path | The path to drive on. Send by planner. |
+
+### publishes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| /move_base_simple/goal | geometry_msgs::PoseStamped | The goal point which was received via action (publish on this topic for planner and for rviz). |
