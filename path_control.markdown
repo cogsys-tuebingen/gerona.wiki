@@ -3,7 +3,7 @@ This is the controller of the whole process. The high level controller (= any pr
 It is possible to set goals without using the actionlib (see section _Unexpected Paths_). This is, however, not recommended, as some functionality can only be used via actionlib (e.g. setting different velocities for the goals or getting feedback during path execution).
 
 ### Unexpected Paths
-The regular way to use the navigation packages is to send a goal via action to path_control. If this is for some reason not feasible, it is, however, possible to use it without actions.
+The regular way to use the navigation packages is to send a goal via action to path_control. However, if this is for some reason not feasible, it is also possible to use it without actions.
 
 Regularly the controller is sending goals to the [path planner](path_planner) via topics and is then waiting for the response (which is then an expected path). If the planner or any other node sends a path on this topic, while the controller is not waiting for a response, this _unexpected path_ is executed anyhow.
 This gives a simple way to use the navigation package even if actions are not feasible. Instead of sending an action to toe controller, one can send the goal directly to the planner, which will send the resulting path to the controller. But be aware that not the full functionality can be used this way. It is, for example, not possible to set different velocities for each goal and the controller sends no feedback during path execution.
