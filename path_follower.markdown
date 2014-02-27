@@ -27,6 +27,16 @@ Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Con
 | ~pid/delta_max | double | 30.0 | |
 | ~pid/e_max | double | 0.10 | |
 
+## Actions
+Sets up action server "follow_path" which receives paths from the [controller](path_control).
+
 ## Topics
-### publishes
 ### subscribes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| /odom | nav_msgs::Odometry | Odometry |
+
+### publishes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| /cmd_vel | geometry_msgs::Twist | |
