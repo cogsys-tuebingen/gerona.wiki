@@ -16,6 +16,9 @@ Note, that goals send via action have always priority to such unexpected paths. 
 | -------- | -------- | ---------- | ---------------- |
 | ~nonaction_velocity | float | 0.5 | Velocity which is used, if the controller receives an _unexpected path_ (see section _Unexpected Paths_). **This parameter has no meaning, when using actions.** |
 
+## Actions
+Receives actions on "navigate_to_goal" from high level and sends actions on "follow_path" to [path follower](path_follower)
+
 ## Topics
 ### subscribes
 | Name | Type | Description |
