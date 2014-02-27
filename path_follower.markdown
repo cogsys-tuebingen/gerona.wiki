@@ -19,7 +19,7 @@ Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Con
 | ~max_velocity | float | 2.0 | Maximal velocity. If higher velocity is set, it is reduced to this max. value. |
 | ~collision_box_width | float | 0.5 | Width of the collision box used for obstacle avoidance. The robot will stop, if there is an object within this box. |
 | ~collision_box_min_length | float | 0.3 | Minimal length of the collision box used for obstacle avoidance. The robot will stop, if there is an object within this box. This is the length of the box, if the robot is driving with min_velocity. With increasing velocity, the box becomes longer. |
-| ~collision_box_velocity_factor | float | | Factor, by which the length of the collision box is enlarged depending on the velocity. The length is calculated by the following formula: `length = min_length + factor * max(0, v - v_min)` |
+| ~collision_box_velocity_factor | float | | Factor, by which the length of the collision box is enlarged depending on the velocity. The length is calculated by the following formula: `length = min_length + factor * max(0, v - v_min)`. (Note that for `v <= v_min` the formula simplifies to `length = min_length`) |
 | ~pid/ta | double | 0.03 | |
 | ~pid/kp | double | 1.5 | |
 | ~pid/ki | double | 0.001 | |
