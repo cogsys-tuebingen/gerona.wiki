@@ -11,3 +11,14 @@ Receives goal points by [path_control](path_control) or directly by some high le
 | ~base_frame | string | /base_link | Name of the robot frame. |
 
 ## Topics
+### subscribes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| param: ~target_topic | geometry_msgs::PoseStamped | Goal pose |
+| param: ~map_topic | nav_msgs::OccupancyGrid | Map |
+
+### publishes
+| Name | Type | Description |
+| -------- | -------- | ---------------- |
+| /path | nav_msgs::Path | The final (refined) path |
+| /path_raw | nav_msgs::Path | Raw, unrefined path |
