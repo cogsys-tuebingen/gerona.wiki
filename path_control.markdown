@@ -15,6 +15,7 @@ Note, that goals send via action have always priority to such unexpected paths. 
 | Name | Type | Default | Description |
 | -------- | -------- | ---------- | ---------------- |
 | ~nonaction_velocity | float | 0.5 | Velocity which is used, if the controller receives an _unexpected path_ (see section _Unexpected Paths_). **This parameter has no meaning, when using actions.** |
+| ~num_replan_attempts | int | 5 | Max. number of replaning attempts, when FAILURE_MODE_REPLAN is used (otherwise this parameter is meaningless). |
 
 ## Actions
 Sets up action server "navigate_to_goal" to receive goals from high level nodes and sends actions to server "follow_path" of [path follower](path_follower)
