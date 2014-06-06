@@ -11,6 +11,7 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~waypoint_timeout | double | 10 | Time (in seconds) which the robot is given, to reach the next waypoint. If the robot does not reach the waypoint within this time, path execution is aborted. |
 | ~world_frame | string | /map | Name of the world frame. |
 | ~robot_frame | string | /base_link | Name of the robot frame. |
+| ~obstacle_map_frame | string | /laser | Name of the frame of the obstacle map (only used, if ~use_obstacle_map := true) |
 | ~controller | string | ackermann_pid | Name of the used robot controller. Currently only "ackermann_pid" is available but this will be extended in the near future. |
 | ~use_obstacle_map | bool | false | Use a gridmap for obstacle detection instead of laser scans. Map has to be published to /obstacle_map. |
 | ~use_vfh | bool | false | Use vector field histogram to avoid collisions. This is in experimental state. |
