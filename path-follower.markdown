@@ -26,7 +26,7 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~collision_box_min_length | float | 0.3 | Minimal length of the collision box used for obstacle avoidance. The robot will stop, if there is an object within this box. This is the length of the box, if the robot is driving with min_velocity. With increasing velocity, the box becomes longer. |
 | ~collision_box_velocity_factor | float | | Factor, by which the length of the collision box is enlarged depending on the velocity. The length is calculated by the following formula: `length = min_length + factor * max(0, v - v_min)`. (Note that for `v <= v_min` the formula simplifies to `length = min_length`) |
 | ~obstacle_scale_distance | float | 3.0 | Adjust the weight of obstacles in path lookout. Stop if there is an obstacle within this distance (in meters). See [below](#path-lookout) |
-| ~obstacle_scale_lifetime | float | 10.0 | Adjust the weight of obstacles in path lookout. Stop if there is an obstacle on the path for more than the defined duration (in seconds). See [below](#path-lookout) |
+| ~obstacle_scale_lifetime | float | 10.0 | Adjust the weight of obstacles in path lookout. Stop if there is an obstacle on the path for more than the defined duration (in seconds). See [Path Lookout](#path-lookout) |
 | ~path_width | float | 0.5 | Width of the path (in meters), used by [Path Lookout](#path-lookout) |
 | ~pid/ta | double | 0.03 | |
 | ~pid/kp | double | 1.5 | |
