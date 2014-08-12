@@ -29,7 +29,7 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~obstacle_scale_lifetime | float | 10.0 | Adjust the weight of obstacles in path lookout. Stop if there is an obstacle on the path for more than the defined duration (in seconds). See [Path Lookout](#path-lookout) |
 | ~path_width | float | 0.5 | Width of the path (in meters), used by [Path Lookout](#path-lookout) |
 | ~obstacle_tracker/max_dist | float | 0.3 | Maximum displacement (in meter) of an tracked obstacle. If distance between two updates is higher, tracking is lost and the obstacle is added as new one. See [Path Lookout](#path-lookout). |
-| ~obstacle_tracker/lost_lifetime | float | 1.0 | Obstacle is kept in the list for this duration (in seconds) after tracker lost it (so the tracker keeps track of obstacles, that leave the path for a short time) |
+| ~obstacle_tracker/lost_lifetime | float | 1.0 | Obstacle is kept in the list for this duration (in seconds) after tracker lost it (so the tracker keeps track of obstacles, that leave the path for a short time). See [Path Lookout](#path-lookout). |
 | ~pid/ta | double | 0.03 | |
 | ~pid/kp | double | 1.5 | |
 | ~pid/ki | double | 0.001 | |
