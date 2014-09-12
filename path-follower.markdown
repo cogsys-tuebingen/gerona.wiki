@@ -36,6 +36,8 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~pid/i_max | double | 0.0 | |
 | ~pid/delta_max | double | 30.0 | |
 | ~pid/e_max | double | 0.10 | |
+| ~coursepredictor/buffer_size | int | 5 | Number of former positions kept in buffer of course prediction. |
+| ~coursepredictor/update_interval | float | 0.1 | Update interval of course prediction (in seconds). |
 
 ## Actions
 Sets up action server "follow_path" which receives paths from the [controller](path_control).
