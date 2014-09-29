@@ -22,6 +22,7 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~max_distance_to_path | double | 0.3 | Path execution is aborted, if the robot moves more than this distance away from the current path segment. |
 | ~min_velocity | float | 0.4 | Minimal velocity. The robot will never drive slower than this value, even if lower velocities are requested. This is necessary, as the outdoor buggies cant cope with velocities below about 0.3-0.4 |
 | ~max_velocity | float | 2.0 | Maximal velocity. If higher velocity is set, it is reduced to this max. value. |
+| ~abort_if_obstacle_ahead | bool | false | If set to true, path execution is immediately aborted, if an obstacle is detected within the collision box. |
 | ~collision_box_width | float | 0.5 | Width of the collision box used for obstacle avoidance. The robot will stop, if there is an object within this box. |
 | ~collision_box_min_length | float | 0.3 | Minimal length of the collision box used for obstacle avoidance. The robot will stop, if there is an object within this box. This is the length of the box, if the robot is driving with min_velocity. With increasing velocity, the box becomes longer. |
 | ~collision_box_velocity_factor | float | | Factor, by which the length of the collision box is enlarged depending on the velocity. The length is calculated by the following formula: `length = min_length + factor * max(0, v - v_min)`. (Note that for `v <= v_min` the formula simplifies to `length = min_length`) |
