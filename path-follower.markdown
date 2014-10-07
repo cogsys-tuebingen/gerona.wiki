@@ -14,6 +14,7 @@ Todo: Needs to be revised. Many of the following parameters are belonging to the
 | ~controller | string | ackermann_pid | Name of the used robot controller. Currently only "ackermann_pid" is available but this will be extended in the near future. |
 | ~use_obstacle_map | bool | false | Use a gridmap for obstacle detection instead of laser scans. Map has to be published to /obstacle_map. |
 | ~use_vfh | bool | false | Use vector field histogram to avoid collisions. This is in experimental state. |
+| ~use_path_lookout | bool | true | Use path lookout to detect obstacles on the path ahead of the robot. |
 | ~dead_time | double | 0.1 | Used for pose prediction. |
 | ~waypoint_tolerance | double | 0.2 | Distance tolerance for reaching the waypoint. |
 | ~goal_tolerance | double | 0.15 | __unused?__ |
