@@ -14,7 +14,7 @@ Supervisors are not allowed to change the state of the robot and have no access 
 Supervisors are not called directly but via the `SupervisorChain`. This allows the use of multiple supervisors at once. The supervisors in the chain are called in the order they were added. To stop the robot it is sufficient if one supervisor in the chain fires an alert. The process is aborted immediately in this case, so remaining supervisors are not called anymore.
 
 ### Add Supervisor to Chain
-To add a supervisor to the chain simply use the method `addSupervisor` of `SupervisorChain`. It is good practice to add an _use_xy_-parameter the supervisor so it can easily be activated or deactivated as needed:
+To add a new supervisor to the chain simply use the method `addSupervisor` of `SupervisorChain`. It is good practice to add an _use_xy_-parameter for the supervisor so it can easily be activated or deactivated as needed:
 
     if (opt_.use_path_lookout()) {
         supervisors_.addSupervisor( Supervisor::Ptr(new PathLookout) );
