@@ -48,8 +48,7 @@ Sets up action server "follow_path" which receives paths from the [controller](p
 | Name | Type | Description |
 | -------- | -------- | ---------------- |
 | /odom | nav_msgs::Odometry | Odometry |
-| /scan | sensor_msgs::LaserScan | Laser scan for obstacle detection (only if ~use_obstacle_map := false) |
-| /obstacle_map | nav_msgs::OccupancyGrid | Obstacle map for obstacle detection (only if ~use_obstacle_map := true) |
+| /obstacle_cloud | ObstacleCloud ([file](path_follower/include/path_follower/utils/obstaclecloud.hpp)) | Point cloud where each point represents an obstacle (e.g. from a laser scan). Can be seen as a "sparse map" and is used for obstacle avoidance. |
 
 ### publishes
 | Name | Type | Description |
