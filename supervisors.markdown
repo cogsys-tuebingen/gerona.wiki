@@ -15,6 +15,7 @@ Supervisors are not called directly but via the `SupervisorChain`. This allows t
 
 ### Add Supervisor to Chain
 To add a supervisor to the chain simply use the method `addSupervisor` of `SupervisorChain`. It is good practice to add an enable/disable-parameter the supervisor so it can easily be activated or deactivated as needed:
+
     if (opt_.use_path_lookout()) {
         supervisors_.addSupervisor( Supervisor::Ptr(new PathLookout) );
     }
