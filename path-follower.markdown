@@ -23,6 +23,8 @@ Sets up action server "follow_path" which receives paths from the [controller](p
 
 ## Obstacle Detection
 
+**This is out-dated!**
+
 There are two independent obstacle detectors working:
 
 ### Collision Box
