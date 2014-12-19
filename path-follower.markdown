@@ -9,6 +9,7 @@ The program is divided into modules so it can easily be extended and adapted to 
 * **[Obstacle Avoider](obstacle-avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one obstacle avoider at the same time.
 
 The following figure illustrates the path execution loop and how the modules are integrated:
+
 ![path_follower_graph](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/e8bf905e6c/path_follower_graph.gif)
 
 
