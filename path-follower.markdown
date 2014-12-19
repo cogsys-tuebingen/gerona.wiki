@@ -2,11 +2,22 @@
 
 Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Controls the robot to follow this path and report back to path_control.
 
+The program is divided into modules so it can easily be extended and adapted to other robot models. There are three modules, each having a clearly defined interface to make it easy to replace one or more of them, depending on the particular requirements:
+
+* **[Robot Controller](robot-controller):** Controls the movement of the robot to follow the path. This is dependent of the robot model (car-like, omni-drive, ...)
+* **[Supervisors](supervisors):** Supervisors watch over the robot while it is driving and fire an alert if there is some reason to stop (e.g. Timeout). Multiple supervisors can be combined in a _Supervisor Chain_.
+* **[Obstacle Avoider](obstacle-avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one obstacle avoider at the same time.
+
+The following figure illustrates the path execution loop and how the modules are integrated:
+![path_follower_graph](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/e8bf905e6c/path_follower_graph.gif)
+
+
+
 ## Parameters
 As the list is quite long, it has been moved to a [separate page](path-follower-parameters).
 
 ## Actions
-Sets up action server "follow_path" which receives paths from the [controller](path_control).
+Sets up action server "follow_path" which receives paths from the [path controller](path_control).
 
 ## Topics
 ### subscribes
