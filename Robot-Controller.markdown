@@ -8,7 +8,7 @@ The controller basically takes care of the following tasks:
  * Compute a _unified move command_ (see below)
  * Convert the unified command to a model specific command and publishes it on the appropriate
   topic (e.g. a `geometry_msgs::Twist` on /cmd_vel)
- * Provide a "emergency break" functionallity that allows other modules to immediately stop the robot, for example if an obstacle was detected.
+ * Provide a "emergency break" functionality that allows other modules to immediately stop the robot, for example if an obstacle was detected.
 
 In the common process cycle, first the controller is asked to compute a new move command. This command is passed to the [obstacle avoider](Obstacle-Avoider), who may modify it to avoid collisions. Finally the (maybe modified) command is passed back to the controller who converts it to a ROS message and publishes it.
 
@@ -16,19 +16,19 @@ In the common process cycle, first the controller is asked to compute a new move
 The unified move command
 ------------------------
 
-The move command is stored in a unified format, defined by the class `MoveCommand`. It contains desired direction and velocity, as well rotation (if supported), without defining any model specific variables. Thus the move command can be processed outside of the controller by the [obstacle avoider](Obstacle-Avoider) without knowledge about the used controller, allowing us to define model/controller-independet obstacle avoiders and exchange them easily.
+The move command is stored in a unified format, defined by the class `MoveCommand`. It contains desired direction and velocity, as well rotation (if supported), without defining any model specific variables. Thus the move command can be processed outside of the controller by the [obstacle avoider](Obstacle-Avoider) without knowledge about the used controller, allowing us to define model/controller-independent obstacle avoiders and exchange them easily.
 
 
 Implement new Controllers
 -------------------------
 
-To implement a new controller, create class that inherits from `RobotController`. The interface itself is not yet finished and may change a little in the near future (especially the methods concering the behaviour system is likly to be removed).
+To implement a new controller, create class that inherits from `RobotController`. The interface itself is not yet finished and may change a little in the near future (especially the methods concerning the behaviour system is likely to be removed).
 
 ### Naming convention
 
 The name of the class should satisfy the following template:     
 
-    RobotController_{KinematikModel}_{ControllerType}
+    RobotController_{KinematicModel}_{ControllerType}
     
 For example the PID controller for car-like robots (Ackermann drive) is called `RobotController_Ackermann_PID`.
 
@@ -45,7 +45,7 @@ There are three abstract methods, each controller has to implement, one for each
    
 Further, there are some optional methods that can be implemented, if needed:
 
- * `virtual bool isOmnidirectional()`: should return true, if the kinematic model allows omnidirectionl movement (defaults to false).
+ * `virtual bool isOmnidirectional()`: should return true, if the kinematic model allows omnidirectional movement (defaults to false).
  * `virtual void start()`: is called when the execution of a new path is started. Can be used for initialization stuff.
  * `virtual void reset()`: is called at several points, if new path is set or movement is aborted.
  * Several methods concerning the behaviour system. Those methods are likely to be removed from the general controller interface in the future.

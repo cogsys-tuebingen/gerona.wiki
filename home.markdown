@@ -11,7 +11,7 @@ Usage
 __Note: this section is still in work and may be incomplete.__
 
 The interface to use the navigation project from outside (e.g. from some high level control node) is completely provided by the _path_control_node_ of the [path_control](path-control) package.
-The program that wants to move the robot should only communicate eith this package and never send any data directly to path_planner or path_follower. path_control manages the communication between them and reports status changes to the high level node.
+The program that wants to move the robot should only communicate with this package and never send any data directly to path_planner or path_follower. path_control manages the communication between them and reports status changes to the high level node.
 
 To use the navigation package make sure at least the following nodes are running:
 
@@ -20,7 +20,7 @@ To use the navigation package make sure at least the following nodes are running
  * _path_follower_node_ of package [path_follower](path-follower)
  * some SLAM algorithm, that provides map and localization (not included in this project)
  
-While not absolutly required, it is strongly recommended to provide a obstacle point cloud for collision avoidance. The simplest way is to use the _scan2cloud_ package of this project that converts laser scans to point clouds, but you can use custom nodes to integrate data of other sources (3D sensors, camera, ...).
+While not absolutely required, it is strongly recommended to provide a obstacle point cloud for collision avoidance. The simplest way is to use the _scan2cloud_ package of this project that converts laser scans to point clouds, but you can use custom nodes to integrate data of other sources (3D sensors, camera, ...).
 
 All the high level node has to do then, is to set up a `SimpleActionClient` (see [ROS actionlib](http://wiki.ros.org/actionlib) and connect to the "navigate_to_goal" action server provided by _path_control_node_.
 Once the client is set up, goal poses can be send to the path controller. Planning a path to this goal and controlling the robot is all done internally. The high level node is, however, informed of any relevant events via the action feedback messages.

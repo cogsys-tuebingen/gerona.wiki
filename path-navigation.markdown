@@ -3,7 +3,7 @@
 ## Goal
 A bundle of packages that provides functionality for path-based navigation. Input is only a map and a goal point on this map. Path planning and execution of the resulting path is done internally.
 
-## Developement
+## Development
 There is a separate page for things concerning development: [Path Navigation Development](path-navigation-development)
 
 ## Structure
