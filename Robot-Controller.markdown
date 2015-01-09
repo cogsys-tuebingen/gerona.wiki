@@ -1,0 +1,51 @@
+What is a Robot Controller?
+---------------------------
+
+The _robot controller_ encapsulates the kinematic model of the robot (Ackermann, omnidirectional drive, differential drive, ...) and the controlling algorithm, that makes the robot drive on the desired path (PID controller, "OrthExp" controller, ...). Those two parts are combined in one module, as the variables controlled by the controller can heavily depend on the kinematic model of the robot.
+
+The controller basically takes care of the following tasks:
+
+ * Compute a _unified move command_ (see below)
+ * Convert the unified command to a model specific command and publishes it on the appropriate
+  topic (e.g. a `geometry_msgs::Twist` on /cmd_vel)
+ * Provide a "emergency break" functionallity that allows other modules to immediately stop the robot, for example if an obstacle was detected.
+
+In the common process cycle, first the controller is asked to compute a new move command. This command is passed to the [obstacle avoider](Obstacle-Avoider), who may modify it to avoid collisions. Finally the (maybe modified) command is passed back to the controller who converts it to a ROS message and publishes it.
+
+
+The unified move command
+------------------------
+
+The move command is stored in a unified format, defined by the class `MoveCommand`. It contains desired direction and velocity, as well rotation (if supported), without defining any model specific variables. Thus the move command can be processed outside of the controller by the [obstacle avoider](Obstacle-Avoider) without knowledge about the used controller, allowing us to define model/controller-independet obstacle avoiders and exchange them easily.
+
+
+Implement new Controllers
+-------------------------
+
+To implement a new controller, create class that inherits from `RobotController`. The interface itself is not yet finished and may change a little in the near future (especially the methods concering the behaviour system is likly to be removed).
+
+### Naming convention
+
+The name of the class should satisfy the following template:     
+
+    RobotController_{KinematikModel}_{ControllerType}
+    
+For example the PID controller for car-like robots (Ackermann drive) is called `RobotController_Ackermann_PID`.
+
+### The interface
+
+There are three abstract methods, each controller has to implement, one for each of the three tasks listed above:
+
+ * `virtual ControlStatus computeMoveCommand(MoveCommand* cmd)` <br />
+   Checks if the goal is reached and computes a new move command, returned via the output parameter `cmd`. The returned control status can be one of `MOVING, ERROR, SUCCESS`, where `SUCCESS` indicates that the goal is reached and the path execution is finished.
+ * `virtual void publishMoveCommand(const MoveCommand &cmd) const` <br />
+   Takes a move command, converts it to a ROS message and publishes it.
+ * `virtual void stopMotion()` <br />
+   Immediately publishes a appropriate command to the robot, that stops any movement. Make sure, that the stop command is really published right away from within this method and not only queued  until the next control cycle.
+   
+Further, there are some optional methods that can be implemented, if needed:
+
+ * `virtual bool isOmnidirectional()`: should return true, if the kinematic model allows omnidirectionl movement (defaults to false).
+ * `virtual void start()`: is called when the execution of a new path is started. Can be used for initialization stuff.
+ * `virtual void reset()`: is called at several points, if new path is set or movement is aborted.
+ * Several methods concerning the behaviour system. Those methods are likely to be removed from the general controller interface in the future.

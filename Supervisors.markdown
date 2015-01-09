@@ -1,6 +1,6 @@
 ## What is a Supervisor?
 
-Supervisors are called before the [robot controller](robot-controller) in the execution loop. They watch over the robot while it drives along the path and fire an alert, if there is something wrong (e.g. some timeout expired). Such an alert will cause immediate abortion of the current path and send an stop command to the robot.
+Supervisors are called before the [robot controller](Robot-Controller) in the execution loop. They watch over the robot while it drives along the path and fire an alert, if there is something wrong (e.g. some timeout expired). Such an alert will cause immediate abortion of the current path and send an stop command to the robot.
 
 Currently implemented Supervisors:
 
