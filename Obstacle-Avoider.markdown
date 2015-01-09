@@ -2,12 +2,12 @@
 
 The obstacle avoider is called after the [robot controller](robot-controller), but before the move command is published. Thus the obstacle avoider is able to modify the command of the controller to avoid the collision with an obstacle.
 
-In contrast to the [supervisors](supervisors) there can only be one obstacle avoider at a time.
+In contrast to the [supervisors](Supervisors) there can only be one obstacle avoider at a time.
 
 Currently there is only a simple fallback obstacle avoider implemented ([ObstacleDetector](obstacle-detector)) that simply stops the robot, if there is an obstacle right in front of it, by setting the velocity to zero.
 In general the obstacle avoider can be much more sophisticated and navigate the robot around the obstacle in some way. Such better obstacle avoiders will hopefully be implemented in the near future.
 
-**Important:** The [supervisors](supervisors) are still working, while the obstacle avoider is changing the move commands. Therefore some obstacle avoiders may not be compatible with all supervisors. For example the _DistanceToPath_ supervisor, that stops the robot, if it moves too far away from the path, can interrupt an obstacle avoider that tries to drive around an obstacle (and leaves the blocked path while doing so).
+**Important:** The [supervisors](Supervisors) are still working, while the obstacle avoider is changing the move commands. Therefore some obstacle avoiders may not be compatible with all supervisors. For example the _DistanceToPath_ supervisor, that stops the robot, if it moves too far away from the path, can interrupt an obstacle avoider that tries to drive around an obstacle (and leaves the blocked path while doing so).
 
 
 ## Implement new Obstacle Avoiders

@@ -4,9 +4,9 @@ Gets the path from path_control via [action](http://wiki.ros.org/actionlib). Con
 
 The program is divided into modules so it can easily be extended and adapted to other robot models. There are three modules, each having a clearly defined interface to make it easy to replace one or more of them, depending on the particular requirements:
 
-* **[Robot Controller](robot-controller):** Controls the movement of the robot to follow the path. This is dependent of the robot model (car-like, omni-drive, ...)
-* **[Supervisors](supervisors):** Supervisors watch over the robot while it is driving and fire an alert if there is some reason to stop (e.g. Timeout). Multiple supervisors can be combined in a _Supervisor Chain_.
-* **[Obstacle Avoider](obstacle-avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one obstacle avoider at the same time.
+* **[Robot Controller](Robot-Controller):** Controls the movement of the robot to follow the path. This is dependent of the robot model (car-like, omni-drive, ...)
+* **[Supervisors](Supervisors):** Supervisors watch over the robot while it is driving and fire an alert if there is some reason to stop (e.g. Timeout). Multiple supervisors can be combined in a _Supervisor Chain_.
+* **[Obstacle Avoider](Obstacle-Avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one obstacle avoider at the same time.
 
 The following figure illustrates the path execution loop and how the modules are integrated:
 
