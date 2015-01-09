@@ -36,8 +36,8 @@ For example the PID controller for car-like robots (Ackermann drive) is called `
 
 There are three abstract methods, each controller has to implement, one for each of the three tasks listed above:
 
- * `virtual ControlStatus computeMoveCommand(MoveCommand* cmd)` <br />
-   Checks if the goal is reached and computes a new move command, returned via the output parameter `cmd`. The returned control status can be one of `MOVING, ERROR, SUCCESS`, where `SUCCESS` indicates that the goal is reached and the path execution is finished.
+ * `virtual MoveControllStatus computeMoveCommand(MoveCommand* cmd)` <br />
+   Checks if the goal is reached and computes a new move command, returned via the output parameter `cmd`. The returned status can be one of `MC_OKAY, MC_REACHED_GOAL, MC_ERROR`, where MC_OKAY states, that the robot is still driving, while the other two mean, that the driving is finished, either because the goal is reached or because there was some error.
  * `virtual void publishMoveCommand(const MoveCommand &cmd) const` <br />
    Takes a move command, converts it to a ROS message and publishes it.
  * `virtual void stopMotion()` <br />
