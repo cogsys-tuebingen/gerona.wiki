@@ -31,7 +31,7 @@ The following graphic shows the connection between the different nodes. Blue nod
 
 ![navigation_package](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/98c91d194c/navigation_package.png)
 
-TODO: This section could more be explicit with examples and stuff
+TODO: This section could more be explicit with examples, topic names, etc
 
 
 Packages
