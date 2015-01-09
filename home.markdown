@@ -27,6 +27,12 @@ Once the client is set up, goal poses can be send to the path controller. Planni
 
 The package [path_control](path-control) contains a node _highlevel_dummy_node_ that can be used as a simple example of how to use the navigation packages (the node receives goal poses on the topic _/rviz_goal_ and sends them to path_control using the action interface).
 
+The following graphic shows the connection between the different nodes. Blue nodes are contained in the navigation project, green and grey nodes have to be provided by the user.
+![navigation_package](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/98c91d194c/navigation_package.png)
+
+
+
+
 TODO: This section could more be explicit with examples and stuff
 
 
