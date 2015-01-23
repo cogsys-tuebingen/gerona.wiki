@@ -5,10 +5,26 @@ This project contains a set of [ROS](ros.org) packages which provide a navigatio
 
 The packages are build with the goal to get a modular, easily extensible framework, where new modules (e.g. kinematic model of a new robot, new obstacle avoidance algorithms, etc) can be added with minimal effort.
 
+Quick Start
+-----------
+
+_This is only a very quick quickstart guide. For more detailed explanations, see below._
+
+### Send goals from some ROS node
+To start the complete navigation project as well as nodes for SLAM and obstacle detection (using 2d laser), simply run
+
+    roslaunch navigation_launch full.launch
+
+Now everything is set up and your node can connect to the _navigate_to_goal_ action server and send goals.
+
+### Set goals manually using Rviz
+If you want to set goal poses manually using Rviz (e.g. for testing or demonstration purposes), run
+
+    roslaunch navigation_launch rviz_controlled_full.launch
+    
 
 Usage
 -----
-__Note: this section is still in work and may be incomplete.__
 
 The interface to use the navigation project from outside (e.g. from some high level control node) is completely provided by the _path_control_node_ of the [path_control](path-control) package.
 The program that wants to move the robot should only communicate with this package and never send any data directly to path_planner or path_follower. path_control manages the communication between them and reports status changes to the high level node.
@@ -31,7 +47,24 @@ The following graphic shows the connection between the different nodes. Blue nod
 
 ![navigation_package](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/98c91d194c/navigation_package.png)
 
-TODO: This section could more be explicit with examples, topic names, etc
+
+### Launch Files
+
+Each of the main packages has one launch file to start its node (with exception of path_follower, which has a separate launch file for each robot controller). Further there is a package _navigation_launch_ that contains several launch files for nodes that are not included in the navigation project (SLAM, laser filter, ...) as well as a few convenience launch files that simply include the launch files of the other packages to start all at once. The important once are:
+
+ * **navigation.launch:** Starts only the core of the navigation project. The user has to make sure that external requirements (map, localization and obstacle point cloud) are provided by additional nodes
+ * **full.lauch:** Starts `navigation.launch` as well as bunch of nodes which provide the external requirements. This gives you a complete setup and nothing more is needed to navigate the robot.
+ * **rviz_controlled_full.launch:** Starts `full.launch` and the highlevel_dummy node of [path_control](path-control). The dummy receives goals from Rviz (set via the "2D Nav Goal" button)
+   and passes them on to the _path_control_node_ using the action interface. Using this launch file is the fastest way to test the navigation process or do some presentation.
+
+To change parameters, edit the launch file of corresponding package. For example to change the number of replan attempts, go to _/path_control/launch/path_control.launch_ and change the value in this file.
+
+The [path_follower](path-follower) package has a separate launch file for each robot controller. There is a launch file `follower.launch` that includes the launch file of the used controller.
+To change the robot controller simply edit `follower.launch`.
+
+A fast way to edit the launch files is to use `rosed`:
+
+    rosed path_follower follower.launch
 
 
 Packages
