@@ -8,7 +8,7 @@ The packages are build with the goal to get a modular, easily extensible framewo
 Quick Start
 -----------
 
-_This is only a very quick quickstart guide. For more detailed explanations, see below._
+_This is only a really quick "quick start" guide. For more detailed explanations, see below._
 
 ### Send goals from some ROS node
 To start the complete navigation project as well as nodes for SLAM and obstacle detection (using 2d laser), simply run
