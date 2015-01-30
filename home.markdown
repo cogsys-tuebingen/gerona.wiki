@@ -22,6 +22,13 @@ If you want to set goal poses manually using Rviz (e.g. for testing or demonstra
 
     roslaunch navigation_launch rviz_controlled_full.launch
     
+### Select robot controller/model
+By default the PID controller for car-like robots is used (_ackermann_pid_). To change this, simply set the environment variable `ROBOT_CONTROLLER` with the name of the controller you want to use.
+For example, to use the omni-drive orthexp controller:
+
+    export ROBOT_CONTROLLER=omni_orthexp
+    roslaunch navigation_launch full.launch
+    
 
 Usage
 -----
@@ -59,13 +66,18 @@ Each of the main packages has one launch file to start its node (with exception 
 
 To change parameters, edit the launch file of corresponding package. For example to change the number of replan attempts, go to _/path_control/launch/path_control.launch_ and change the value in this file.
 
-The [path_follower](path-follower) package has a separate launch file for each robot controller. There is a launch file `follower.launch` that includes the launch file of the used controller.
-To change the robot controller simply edit `follower.launch`.
+#### Select Robot Controller
 
-A fast way to edit the launch files is to use `rosed`:
+The [path_follower](path-follower) package has a separate launch file for each robot controller, all following the name pattern `follower_CONTROLLER_NAME.launch` (e.g. follower_ackermann_pid.launch). **These launch files should, however, not be used directly**, but there is an general file `follower.launch` which will include the proper launch file, depending on the value of the environment variable `ROBOT_CONTROLLER`.
 
-    rosed path_follower follower.launch
+To select a controller, set `ROBOT_CONTROLLER` accordingly before running roslaunch. For example:
 
+    export ROBOT_CONTROLLER=omni_orthexp
+    roslaunch navigation_launch full.launch
+
+This allows you to change the controller without having to modify any launchfile.
+
+If `ROBOT_CONTROLLER` is not set, the controller _ackermann_pid_ is used as default.
 
 Packages
 --------
