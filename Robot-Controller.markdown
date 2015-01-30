@@ -63,7 +63,7 @@ Once the controller class is implemented, it has to be integrated into the frame
         
     in the constructor of the class `PathFollower` and add your controller in the following `if`-block.
     
-Example: Assume, you implemented a new controller for Ackermann robots and you have called it _ackermann_awesome_:
+**Example:** Assume, you implemented a new controller for Ackermann robots and you have called it _ackermann_awesome_:
 
     
     #include <path_follower/legacy/robotcontroller_ackermann_pid.h>
