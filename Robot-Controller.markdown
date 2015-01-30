@@ -36,15 +36,17 @@ For example the PID controller for car-like robots (Ackermann drive) is called `
 
 There are three abstract methods, each controller has to implement, one for each of the three tasks listed above:
 
- * `virtual MoveControllStatus computeMoveCommand(MoveCommand* cmd)` <br />
+ * `virtual MoveControllStatus computeMoveCommand(MoveCommand* cmd)` 
    Checks if the goal is reached and computes a new move command, returned via the output parameter `cmd`. The returned status can be one of `MC_OKAY, MC_REACHED_GOAL, MC_ERROR`, where MC_OKAY states, that the robot is still driving, while the other two mean, that the driving is finished, either because the goal is reached or because there was some error.
- * `virtual void publishMoveCommand(const MoveCommand &cmd) const` <br />
-   Takes a move command, converts it to a ROS message and publishes it.
- * `virtual void stopMotion()` <br />
+ * `virtual void publishMoveCommand(const MoveCommand &cmd) const` 
+   Takes a move command, converts it to a ROS message and publishes it. Use the publisher stored in `RobotController::cmd_pub_` for publishing. Overwrite `initPublisher()` if the default publisher does not fit for your controller (see below).
+ * `virtual void stopMotion()` 
    Immediately publishes a appropriate command to the robot, that stops any movement. Make sure, that the stop command is really published right away from within this method and not only queued  until the next control cycle.
    
 Further, there are some optional methods that can be implemented, if needed:
 
+ * `virtual void initPublisher(ros::Publisher* pub) const`:
+    Initializes the publisher to send `geometry_msgs::Twist` messages to _/cmd_vel_. Overwrite this method, if you need an other message type and/or topic.
  * `virtual bool isOmnidirectional()`: should return true, if the kinematic model allows omnidirectional movement (defaults to false).
  * `virtual void start()`: is called when the execution of a new path is started. Can be used for initialization stuff.
  * `virtual void reset()`: is called at several points, if new path is set or movement is aborted.
