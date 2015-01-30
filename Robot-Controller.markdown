@@ -67,7 +67,7 @@ Once the controller class is implemented, it has to be integrated into the frame
 
     
     #include <path_follower/legacy/robotcontroller_ackermann_pid.h>
-    #include <path_follower/controller/robotcontroller_ackermann_awesome.h>
+    #include <path_follower/controller/robotcontroller_ackermann_awesome.h>  // <-- add this
     
     ...
     
@@ -75,8 +75,8 @@ Once the controller class is implemented, it has to be integrated into the frame
     if (opt_.controller() == "ackermann_pid") {
         ...
         controller_ = new RobotController_Ackermann_Pid(this);
-    } else if (opt_.controller() == "ackermann_awesome") {
-        controller_ = new RobotController_Ackermann_Awesome(this);
+    } else if (opt_.controller() == "ackermann_awesome") {                   // <-- add
+        controller_ = new RobotController_Ackermann_Awesome(this);           // <-- this
     } else if ...
  
 ### Specialized Launch File
