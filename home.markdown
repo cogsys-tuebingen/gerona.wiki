@@ -15,7 +15,7 @@ To start the complete navigation project as well as nodes for SLAM and obstacle 
 
     roslaunch navigation_launch full.launch
 
-Now everything is set up and your node can connect to the _navigate_to_goal_ action server and send goals.
+Now everything is set up and your node can connect to the _navigate_to_goal_ [action server](http://wiki.ros.org/actionlib) and send goals.
 
 ### Set goals manually using Rviz
 If you want to set goal poses manually using Rviz (e.g. for testing or demonstration purposes), run
