@@ -36,7 +36,7 @@ For example the PID controller for car-like robots (Ackermann drive) is called `
 
 There are three abstract methods, each controller has to implement, one for each of the three tasks listed above:
 
- * `virtual MoveControllStatus computeMoveCommand(MoveCommand* cmd)` 
+ * `virtual MoveCommandStatus computeMoveCommand(MoveCommand* cmd)` 
    Checks if the goal is reached and computes a new move command, returned via the output parameter `cmd`. The returned status can be one of `MC_OKAY, MC_REACHED_GOAL, MC_ERROR`, where MC_OKAY states, that the robot is still driving, while the other two mean, that the driving is finished, either because the goal is reached or because there was some error.
  * `virtual void publishMoveCommand(const MoveCommand &cmd) const` 
    Takes a move command, converts it to a ROS message and publishes it. Use the publisher stored in `RobotController::cmd_pub_` for publishing. Overwrite `initPublisher()` if the default publisher does not fit for your controller (see below).
