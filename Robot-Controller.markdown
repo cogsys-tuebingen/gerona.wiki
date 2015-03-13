@@ -22,7 +22,7 @@ The move command is stored in a unified format, defined by the class `MoveComman
 Implement new Controllers
 -------------------------
 
-To implement a new controller, create class that inherits from `RobotController`. The interface itself is not yet finished and may change a little in the near future (especially the methods concerning the behaviour system are likely to be removed).
+Basically, all you have to do to implement a new controller, is to create a class that inherits from `RobotController`. This section is a brief guide on how to do that and how to integrate the new class into the framework so that it can be used.
 
 ### Naming Convention
 
