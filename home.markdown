@@ -94,6 +94,12 @@ The main work is done in the packages path_control, path_planner and path_follow
 * scan2cloud: Convert laser scans to point cloud, so it can be used as ObstacleCloud for the [obstacle avoider](Obstacle-Avoider). If present, scans of front and back laser are combined into one cloud.
 
 
+Unit Tests
+----------
+There are some unit test (currently only for [path_follower](path-follower)). To run them, go to the root of your catkin workspace and run
+
+    catkin_make run_tests
+
 
 Miscellaneous
 ------------
