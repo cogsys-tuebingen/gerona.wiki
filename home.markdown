@@ -99,8 +99,3 @@ Unit Tests
 There are some unit test (currently only for [path_follower](path-follower)). To run them, go to the root of your catkin workspace and run
 
     catkin_make run_tests
-
-
-Miscellaneous
-------------
-* [First draft of the project structure](path-navigation). __NOTE:__ This page is __outdated__ and things mentioned there may not be true anymore.
