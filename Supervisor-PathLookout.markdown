@@ -16,12 +16,12 @@ There are some parameters to configure the path lookout:
 
 | Name | Type | Default | Description |
 | -------- | -------- | -------- | -------- |
-~supervisor/path_lookout/obstacle_scale_distance	| 1	| 
-~supervisor/path_lookout/obstacle_scale_lifetime	| 10	| 
-~supervisor/path_lookout/path_width	| 0.5	| Width of the path in meters (should be at least the width of the robot).
-~supervisor/path_lookout/segment_step_size	| 5	| Number of path segments that are approximated by a line to speed up computation.
-~supervisor/path_lookout/scan_cluster_max_distance	| 0.5	| Maximum distance between two obstacle points, to combine them to one obstacle.
-~supervisor/path_lookout/min_number_of_points	| 3	| Minimum number of points on one obstacle (smaller clusters are ignored).
+~supervisor/path_lookout/obstacle_scale_distance	| float | 1	| 
+~supervisor/path_lookout/obstacle_scale_lifetime	| float | 10	| 
+~supervisor/path_lookout/path_width	| float | 0.5	| Width of the path in meters (should be at least the width of the robot).
+~supervisor/path_lookout/segment_step_size	| int   | 5	| Number of path segments that are approximated by a line to speed up computation.
+~supervisor/path_lookout/scan_cluster_max_distance	| float | 0.5	| Maximum distance between two obstacle points, to combine them to one obstacle.
+~supervisor/path_lookout/min_number_of_points	| int   | 3	| Minimum number of points on one obstacle (smaller clusters are ignored).
 
 
 ### Understanding the scale parameters
