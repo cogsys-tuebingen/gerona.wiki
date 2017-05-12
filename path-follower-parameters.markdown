@@ -1,5 +1,4 @@
-Path Follower Parameters
-========================
+# Path Follower Parameters
 
 Todo: Needs to be revised. Some of the following parameters are belonging to the Ackermann_Pid robot controller and might be meaningless if other controller is used. Make separate tables for controller parameters.
 
@@ -44,3 +43,7 @@ Todo: Needs to be revised. Some of the following parameters are belonging to the
 ~supervisor/waypoint_timeout/time	| 10	| If the robot needs more than this time (in seconds), supervisor WaypointTimeout will stop the path execution.
 ~waypoint_tolerance	| 0.2	| 
 ~world_frame	| /map	| Name of the world frame.
+
+## Controller Parameters
+
+[Kinematic HBZ](controller-parameters-kinematic-hbz)
