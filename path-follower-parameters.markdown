@@ -50,7 +50,7 @@ Todo: Needs to be revised. Some of the following parameters are belonging to the
 
 * `input_scaling`: A controller using a certain mathematical scaling of the input in its derivation, hence the self-forged name "input-scaling". Except for the well-known implementation for car-like vehicles, we also offer a self-derived implementation for unicycles (tested on a differential and a skid-steered platform), and a self-derived implementation for bi-steerable vehicles.
       - References:
-        * De Luca, Alessandro, Giuseppe Oriolo, and Claude Samson. "Feedback control of a nonholonomic car-like robot." Robot motion planning and control. Springer Berlin Heidelberg, 1998. 171-253.
+        1. De Luca, Alessandro, Giuseppe Oriolo, and Claude Samson. "Feedback control of a nonholonomic car-like robot." Robot motion planning and control. Springer Berlin Heidelberg, 1998. 171-253.
 * `pure_pursuit`: The well known pure pursuit controller. The implementation variety is the same as for the input-scaling controller.
   - References:
     1. Coulter, R. Craig. Implementation of the pure pursuit path tracking algorithm. No. CMU-RI-TR-92-01. CARNEGIE- MELLON UNIV PITTSBURGH PA ROBOTICS INST, 1992.
