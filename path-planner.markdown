@@ -67,7 +67,7 @@ Other kinematic models are also supported, however they are statically compiled.
 ### Publications
 | Name | Type | Description |
 | -------- | -------- | ---------------- |
-| path | nav_msgs/Path | The final (refined) path |
+| path | [path_msgs/PathSequence](path-msgs) | The final (refined) path |
 | path_raw | nav_msgs/Path | Raw, unrefined path |
 | visualization_marker | visualization_msgs/Marker | Individual Markers |
 | visualization_marker_array | visualization_msgs/MarkerArray | Marker Arrays |
