@@ -47,3 +47,21 @@ Todo: Needs to be revised. Some of the following parameters are belonging to the
 ## Controller Parameters
 
 [Kinematic HBZ](controller-parameters-kinematic-hbz)
+
+* `input_scaling`: A controller using a certain mathematical scaling of the input in its derivation, hence the self-forged name "input-scaling". Except for the well-known implementation for car-like vehicles, we also offer a self-derived implementation for unicycles (tested on a differential and a skid-steered platform), and a self-derived implementation for bi-steerable vehicles.
+  - References:
+    * De Luca, Alessandro, Giuseppe Oriolo, and Claude Samson. "Feedback control of a nonholonomic car-like robot." Robot motion planning and control. Springer Berlin Heidelberg, 1998. 171-253.
+* `pure_pursuit`: The well known pure pursuit controller. The implementation variety is the same as for the input-scaling controller.
+  - References:
+    1. Coulter, R. Craig. Implementation of the pure pursuit path tracking algorithm. No. CMU-RI-TR-92-01. CARNEGIE- MELLON UNIV PITTSBURGH PA ROBOTICS INST, 1992.
+* `stanley`: The DARPA-Challenge-winning Stanley controller. We offer the standard implementation for car-like vehicles, as well as a self-derived implementation for bi-steerable vehicles.
+  * References:
+    1. Thrun, Sebastian, et al. "Stanley: The robot that won the DARPA Grand Challenge." Journal of field Robotics 23.9 (2006): 661-692.
+    2. Snider, Jarrod M. "Automatic steering methods for autonomous automobile path tracking." Robotics Institute, Pittsburgh, PA, Tech. Rep. CMU-RITR-09-08 (2009).
+* `orthexp`: A self-made controller from our department, based on the work of several colleagues.The algorithm is using an orthogonal projection and an exponential law for control, hence the name "orthogonal-exponential (orthexp)"
+  - References:
+    1. Goran Huskić, Sebastian Buck, and Andreas Zell. A simple and efficient path following algorithm for wheeled mobile robots. In Intelligent Autonomous Systems (IAS), The 14th International Conference on, Shanghai, CN, July 2016.
+    2. Sebastian Buck, Richard Hanten, Goran Huskić, Gerald Rauscher, Alina Kloss, Jan Leininger, Eugen Ruff, Felix Widmaier, and Andreas Zell. Conclusions from an object-delivery robotic competition: Sick robot day 2014. In Advanced Robotics (ICAR), The 17th International Conference on, pages 137-143, Istanbul, TR, July 2015.
+    3. Mojaev, A., Zell, A.: Tracking control and adaptive local navigation for nonholonomic mobile robot. In: Intelligent Autonomous Systems (IAS-8). pp. 521{528. IOS Press, Amsterdam, Netherlands (Mar 2004)
+
+
