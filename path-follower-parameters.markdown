@@ -52,7 +52,7 @@ Todo: Needs to be revised. Some of the following parameters are belonging to the
       - References:
         1. De Luca, Alessandro, Giuseppe Oriolo, and Claude Samson. "Feedback control of a nonholonomic car-like robot." Robot motion planning and control. Springer Berlin Heidelberg, 1998. 171-253.
 * `pure_pursuit`: The well known pure pursuit controller. The implementation variety is the same as for the input-scaling controller.
-  - References:
+  * References:
     1. Coulter, R. Craig. Implementation of the pure pursuit path tracking algorithm. No. CMU-RI-TR-92-01. CARNEGIE- MELLON UNIV PITTSBURGH PA ROBOTICS INST, 1992.
 * `stanley`: The DARPA-Challenge-winning Stanley controller. We offer the standard implementation for car-like vehicles, as well as a self-derived implementation for bi-steerable vehicles.
   * References:
