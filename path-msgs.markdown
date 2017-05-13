@@ -2,9 +2,8 @@
 This package bundles all message definitions of the navigation packages and has no further functionality.
 
 # Messages
-[I'm a relative reference to a repository file](LICENSE)
 ## Goal
-[Goal.msg](path_msgs/msg/Goal.msg) represents the specification of a goal condition for the path planner.
+[Goal.msg](../../path_msgs/msg/Goal.msg) represents the specification of a goal condition for the path planner.
 
 There are currently two ways to specify a goal:
 
