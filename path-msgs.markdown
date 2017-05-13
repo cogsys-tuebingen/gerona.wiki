@@ -2,9 +2,9 @@
 This package bundles all message definitions of the navigation packages and has no further functionality.
 
 # Messages
-
+[I'm a relative reference to a repository file](LICENSE)
 ## Goal
-[path_msgs/Goal](../../blob/master/path_msgs/msg/Goal.msg) represents the specification of a goal condition for the path planner.
+[Goal.msg](path_msgs/msg/Goal.msg) represents the specification of a goal condition for the path planner.
 
 There are currently two ways to specify a goal:
 
@@ -60,4 +60,4 @@ The field ``path`` contains the path to follow and ``follower_options`` contains
 ## Navigate To Goal
 [path_msgs/NavigateToGoal](../../blob/master/path_msgs/action/NavigateToGoal.msg) combines path planning and following.
 The messages instructs the [Path Control](path-control) node to navigate the robot to a goal.
-
+The ``failure_mode`` field determines whether multiple planning and following phases should be used in the event of a following failure.
