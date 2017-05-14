@@ -3,7 +3,7 @@ The Navigation Project
 
 This project contains a set of [ROS](ros.org) packages which provide a navigation suite, including path planning on a given map, controlling of the robot to follow this path and obstacle avoidance while driving.
 
-The packages are build with the goal to get a modular, easily extensible framework, where new modules (e.g. kinematic model of a new robot, new obstacle avoidance algorithms, etc) can be added with minimal effort.
+The packages are build with the goal to get a modular, easily extensible framework, where new modules (e.g. kinematic model of a new robot, new collision avoidance algorithms, etc) can be added with minimal effort.
 
 Quick Start
 -----------
@@ -11,7 +11,7 @@ Quick Start
 _This is only a really quick "quick start" guide. For more detailed explanations, see below._
 
 ### Send goals from some ROS node
-To start the complete navigation project as well as nodes for SLAM and obstacle detection (using 2d laser), simply run
+To start the complete navigation project as well as nodes for SLAM and collision detection (using 2d laser), simply run
 
     roslaunch navigation_launch navigation.launch
 
@@ -96,7 +96,7 @@ The main work is done in the packages path_control, path_planner and path_follow
 * navigation_launch: Bundles several launch files
 * costmap: A simple costmap generator.
 * roimap: Get a region of interest defined by the boundaries of a known area.
-* scan2cloud: Convert laser scans to point cloud, so it can be used as ObstacleCloud for the [obstacle avoider](Obstacle-Avoider). If present, scans of front and back laser are combined into one cloud.
+* scan2cloud: Convert laser scans to point cloud, so it can be used as ObstacleCloud for the [collision avoider](Collision-Avoider). If present, scans of front and back laser are combined into one cloud.
 
 
 Unit Tests
