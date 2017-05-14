@@ -11,7 +11,9 @@ For high speed navigation, local planners are indispensable because they can com
 The global path is then only used to guide the local planner in the desired direction.
 
 The following figure demonstrates the local planner approach:
+
 [[img/local_planner_fig.png]] 
+
 The green line is the global path and currently seen obstacles are shown in gold.
 In this case, the path is statically defined.
 The blue line is the current local path, which is correctly computed for the robots kinematics and the current pose.
