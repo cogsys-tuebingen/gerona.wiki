@@ -11,8 +11,7 @@ The program is divided into modules so it can easily be extended and adapted to 
 
 The following figure illustrates the path execution loop and how the modules are integrated:
 
-![path_follower_graph](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/e8bf905e6c/path_follower_graph.gif)
-
+[[img/follower_diagram.gif]]
 
 
 ## Parameters
