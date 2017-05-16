@@ -96,7 +96,7 @@ A segment ``<segment_i>`` can be one of:
 
 Exemplary usage:
 
-``rosparam set /static_path/segments "[[3.141592, 4.0], [4.0], [-3.141592, 4.0], [-4.0]]"``
+``rosparam set /static_path/segments "[ [3.141592, 4.0], [4.0], [-3.141592, 4.0], [-4.0] ]"``
 
 This path consists of four segments:
 1. (left) Curve segment with central angle \pi and radius 4m.
