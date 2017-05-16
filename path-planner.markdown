@@ -5,6 +5,12 @@ The map is optional and has to be provided by some external node.
 The currently seen obstacles are integrated into the map before the search begins.
 If no map is available, only the obstacles are used for planning.
 
+There are three planners available:
+1. Kinematic Path Planner: Performs A* search using car-line kinematics
+2. Static Planner: Generates a predefined path
+3. Course Planner: [experimental] Generates longer paths using predefined course lanes.
+
+
 # Kinematic Path Planner
 
 The node ``path_planner_node`` performs A* search with a car-like kinematic model.
@@ -75,3 +81,8 @@ Other kinematic models are also supported, however they are statically compiled.
 | ~cells | nav_msgs/GridCells | List of open cells, if ``~render_open_cells`` is true |
 | ~cost | nav_msgs/OccupancyGrid | The currently used cost map. |
 | ~map | nav_msgs/OccupancyGrid | The final map used for planning after integrating all obstacle information. |
+
+
+# Static Planner
+
+# Course Planner
