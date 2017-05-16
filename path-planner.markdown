@@ -6,9 +6,9 @@ The currently seen obstacles are integrated into the map before the search begin
 If no map is available, only the obstacles are used for planning.
 
 There are three planners available:
-1. Kinematic Path Planner: Performs A* search using car-line kinematics
-2. Static Planner: Generates a predefined path
-3. Course Planner: [experimental] Generates longer paths using predefined course lanes.
+1. [Kinematic Path Planner](#kinematic-path-planner): Performs A* search using car-line kinematics
+2. [Static Planner](#static-planner): Generates a predefined path
+3. [Course Planner](#course-planner): [experimental] Generates longer paths using predefined course lanes.
 
 
 # Kinematic Path Planner
