@@ -86,7 +86,7 @@ Other kinematic models are also supported, however they are statically compiled.
 # Static Planner
 
 The node ``static_path_node`` publishes a path that has been defined beforehand.
-The path is specified as a sequence of straight lines and curves.
+The path is specified as a sequence of straight lines and curves, **starting at the goal pose specified in the request**.
 
 The sequence has to be specified as a list ``[<segment_0>, ..., <segment_n>]``.
 A segment ``<segment_i>`` can be one of:
@@ -98,10 +98,14 @@ Exemplary usage:
 
 ``rosparam set /static_path/segments "[ [3.141592, 4.0], [4.0], [-3.141592, 4.0], [-4.0] ]"``
 
+
+[[img/static_path.png]]
+
+
 This path consists of four segments:
-1. (left) Curve segment with central angle \pi and radius 4m.
+1. (left) Curve segment with central angle π and radius 4m.
 2. (forward) Straight line of length 4m.
-1. (right) Curve segment with central angle \pi and radius 4m.
+1. (right) Curve segment with central angle π and radius 4m.
 2. (reverse) Straight line of length 4m.
 
 
