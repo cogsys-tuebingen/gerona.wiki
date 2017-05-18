@@ -2,6 +2,8 @@
 
 Common parameters for the Path Follower package are listed here.
 
+| Name | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
 | ~abort_if_obstacle_ahead      | bool  | 0     | If set to true, path execution is aborted, if an obstacle is detected on front of the robot. If false, the robot will stop, but not abort (the obstacle might move away). |
 | ~collision_avoider    | string        |       | Defines, which collisison avoider is used. |
 | ~coursepredictor/buffer_size  | int   | 5     | Number of last positions that are kept in the buffer. |
