@@ -23,12 +23,7 @@ Common parameters for the Path Follower package are listed here.
 | ~supervisor/distance_to_path/max_dist | double        | 10    | Maximum distance the robot is allowed to depart from the path. If this threshold is exceeded, the distance_to_path superv will abort. |
 | ~supervisor/waypoint_timeout/time     | double        | 30    | If the robot needs more than this time (in seconds), supervisor WaypointTimeout will stop the path execution. |
 
-
-
-
-
-
-
+#
 Parameters for the input-scaling controller are listed here.
 
 
