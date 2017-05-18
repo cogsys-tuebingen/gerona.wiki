@@ -24,7 +24,7 @@ Common parameters for the Path Follower package are listed here.
 | ~supervisor/waypoint_timeout/time     | double        | 30    | If the robot needs more than this time (in seconds), supervisor WaypointTimeout will stop the path execution. |
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<br><br>
 Parameters for the input-scaling controller are listed here.
 
 
