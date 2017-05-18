@@ -325,3 +325,23 @@ Common parameters for the Path Follower package are listed here.
 | ~local_planner/use_distance_to_path_constraint        | bool  | 1     | Determines whether the first constraint is used or not. (Distance to global path) |
 | ~local_planner/use_velocity   | bool  | 1     | Determines if the current velocity is used by the local planner |
 
+<br>
+## Parameters for the HBZ controller
+
+| Name | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| ~controller/kinematic_HBZ/k1   | double  | 1.0     | Factor for regulating the virtual vehicle speed. |
+| ~controller/kinematic_HBZ/k2   | double  | 1.0     | Factor for regulating the angular velocity command. |
+| ~controller/kinematic_HBZ/lambda   | double  | 1.0     | Factor for regulating the angular velocity command. |
+| ~controller/kinematic_HBZ/theta_a   | double  | M_PI/4.0     | Factor for regulating the transient manoeuvres. |
+| ~controller/kinematic_HBZ/x_ICR   | double  | 0.0     | Parameter determining the lateral speed. |
+| ~controller/kinematic_HBZ/y_ICR_l   | double  | 0.2335     | Position of the left ICR. |
+| ~controller/kinematic_HBZ/y_ICR_r   | double  | -0.2335     | Position of the right ICR. |
+| ~controller/kinematic_HBZ/alpha_l   | double  | 1.0     | Fuzzy parameter for the left wheels. |
+| ~controller/kinematic_HBZ/alpha_r   | double  | 1.0     | Fuzzy parameter for the right wheels. |
+| ~controller/kinematic_HBZ/epsilon   | double  | 0.5     | Error threshold for the speed control. |
+| ~controller/kinematic_HBZ/b   | double  | 0.2     | Factor for regulating the speed control. |
+| ~controller/kinematic_HBZ/max_angular_velocity   | double  | 0.2     | Maximum angular velocity. |
+| ~controller/kinematic_HBZ_TT/des_dist   | double  | 2.0     | Desired distance for target tracking. |
+| ~controller/kinematic_HBZ_TT/k_l   | double  | 1.0     | Factor for regulating the speed control for target tracking. |
+
