@@ -7,7 +7,7 @@ The packages are build with the goal to get a modular, easily extensible framewo
 
 The following video demonstrates various supported robot kinematics:
 
-[![CS::Navigation Video](https://img.youtube.com/vi/E4WQxFMxUJk/0.jpg)](https://www.youtube.com/watch?v=E4WQxFMxUJk)
+[![GeRoNa: Generic Robot Navigation Video](https://img.youtube.com/vi/E4WQxFMxUJk/0.jpg)](https://www.youtube.com/watch?v=E4WQxFMxUJk)
 
 Quick Start
 -----------
@@ -25,14 +25,14 @@ Now everything is set up and your node can connect to the _navigate_to_goal_ [ac
 If you want to set goal poses manually using Rviz (e.g. for testing or demonstration purposes), run
 
     roslaunch navigation_launch rviz_controlled.launch
-    
+
 ### Select robot controller/model
 By default a controller for car-like robots is used (_ackermann_purepursuit_). To change this, simply set the environment variable `ROBOT_CONTROLLER` with the name of the controller you want to use.
 For example, to use the omni-drive orthexp controller:
 
     export ROBOT_CONTROLLER=omni_orthexp
     roslaunch navigation_launch navigation.launch
-    
+
 The controller can also be set via the ROS parameter
 
     rosparam set path_follower/controller_type omni_orthexp
@@ -50,7 +50,7 @@ To use the navigation package make sure at least the following nodes are running
  * _path_follower_node_ of package [path_follower](path-follower)
  * (optionally) some SLAM algorithm, that provides map and localization (not included in this project)
  * (optionally) an obstacle detection algorithm that publishes a point cloud of obstacle points on the topic ``/obstacle_cloud``.
- 
+
 While not absolutely required, it is strongly recommended to provide a obstacle point cloud for collision avoidance. The simplest way is to use the _scan2cloud_ package of this project that converts laser scans to point clouds, but you can use custom nodes to integrate data of other sources (3D sensors, camera, ...).
 
 All the high level node has to do then, is to set up a `SimpleActionClient` (see [ROS actionlib](http://wiki.ros.org/actionlib) and connect to the "navigate_to_goal" action server provided by _path_control_node_.
@@ -76,7 +76,7 @@ Please refer to the example launch files.
 
 #### Select Robot Controller
 
-The [path_follower](path-follower) package has a separate launch file for the default parameters of each robot controller, all following the name pattern `follower_CONTROLLER_NAME.launch` (e.g. follower_ackermann_pid.launch). There is an general file `follower.launch` which will include all of them. 
+The [path_follower](path-follower) package has a separate launch file for the default parameters of each robot controller, all following the name pattern `follower_CONTROLLER_NAME.launch` (e.g. follower_ackermann_pid.launch). There is an general file `follower.launch` which will include all of them.
 The robot controller is selected via the parameter ``path_follower/controller_type``, which defaults to the environment variable `ROBOT_CONTROLLER`.
 
 To temporarily select another controller, you can therefore simply set `ROBOT_CONTROLLER` accordingly before running roslaunch. For example:
