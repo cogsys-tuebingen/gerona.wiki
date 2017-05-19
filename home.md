@@ -1,4 +1,4 @@
-The Navigation Project
+GeRoNa: Generic Robot Navigation
 ======================
 
 This project contains a set of [ROS](ros.org) packages which provide a navigation suite, including path planning on a given map, controlling of the robot to follow this path and obstacle avoidance while driving.
@@ -7,7 +7,7 @@ The packages are build with the goal to get a modular, easily extensible framewo
 
 The following video demonstrates various supported robot kinematics:
 
-[![GeRoNa: Generic Robot Navigation Video](https://img.youtube.com/vi/E4WQxFMxUJk/0.jpg)](https://www.youtube.com/watch?v=E4WQxFMxUJk)
+[![GeRoNa: Generic Robot Navigation Video](https://img.youtube.com/vi/Ppdi7dQ7Vzw/0.jpg)](https://www.youtube.com/watch?v=Ppdi7dQ7Vzw)
 
 Quick Start
 -----------
