@@ -30,6 +30,6 @@ Sets up action server "follow_path" which receives paths from the [path controll
 ### publishes
 | Name | Type | Description |
 | -------- | -------- | ---------------- |
-| /cmd_vel | geometry_msgs::Twist | |
+| /cmd_vel | geometry_msgs::Twist | The final command velocity (linear and angular) that is sent to the robot. |
 
 
