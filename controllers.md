@@ -18,7 +18,7 @@ The controllers `HBZ` and `orthexp` we have developed ourselves. The `HBZ` contr
 The `orthexp` controller is a simple controller compatible with all kinematic configurations. We have used it in a robotic competition called SICK Robot Day 2014. For more information, please visit: [orthexp_in_a_competition](http://www.cogsys.cs.uni-tuebingen.de/forschung//terminiert/sickRobotDay14/welcome_e.html).
 <br>
 
-All the controllers and their compatibilities with different kinematic configurations and special features are described in the next table. 
+All the controllers and their compatibilities with different kinematic configurations and special features are described in the next table. All the corresponding parameters with their default values and explanations are located here: [Path follower parameters](path-following-parameters).
 
 ## Kinematic compatibilities and features
 |                    | ackermann     | bi-steerable   | omnidrive | differential | skid-steer | target tracking | reverse driving |
