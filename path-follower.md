@@ -7,7 +7,7 @@ The program is divided into modules so it can easily be extended and adapted to 
 * **[Robot Controller](Robot-Controller):** Controls the movement of the robot to follow the path. This is dependent on the robot model (car-like, skid-steered, omni-drive, ...)
 * **[Local Planner](Local-Planner):** Generates a local plan that is actually followed. This allows the system to use a global path planner that does not generate admissible paths for the robot's kinematic constraints. The local planner is optional, by default the global path is used directly.
 * **[Supervisors](Supervisors):** Supervisors watch over the robot while it is driving and fire an alert if there is some reason to stop (e.g. Timeout). Multiple supervisors can be combined in a _Supervisor Chain_.
-* **[Collision Avoider](Collision-Avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one collisison avoider at the same time.
+* **[Collision Avoider](Collision-Avoider):** Looks out for obstacles in front of the robot and can modify the move command of the controller to avoid a collision. There can only be one collision avoider at the same time.
 
 The following figure illustrates the path execution loop and how the modules are integrated:
 
