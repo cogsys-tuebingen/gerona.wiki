@@ -1,11 +1,11 @@
 ## What is an Collision Avoider?
 
-The collision avoider is called after the [robot controller](robot-controller), but before the move command is published. Thus the collision avoider is able to modify the command of the controller to avoid the collision with an obstacle.
+The collision avoider is called after the [robot controller](robot-controller), but before the move command is published. Thus the collision avoider is able to modify the command of the controller to avoid collision with an obstacle.
 By default, the robot is halted and does not change course.
 
 In contrast to the [supervisors](Supervisors) there can only be one active collision avoider at a time.
 
-Currently there are two collision avoiders implemented ([CollisisonDetector](Collisison-Detector)) that simply stop the robot, if there is an obstacle right in front of it, by setting the velocity to zero.
+Currently there are two collision avoiders implemented ([CollisionDetector](Collisison-Detector)) that simply stop the robot, if there is an obstacle right in front of it, by setting the velocity to zero.
 In general the collision avoider can be much more sophisticated and navigate the robot around the obstacle in some way.
 
 **Important:** The [supervisors](Supervisors) are still working, while the collision avoider is changing the move commands. Therefore some collision avoiders may not be compatible with all supervisors. For example the _DistanceToPath_ supervisor, that stops the robot, if it moves too far away from the path, can interrupt an collision avoider that tries to drive around an obstacle (and leaves the blocked path while doing so).
