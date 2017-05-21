@@ -1,7 +1,7 @@
 What is a Robot Controller?
 ---------------------------
 
-The _robot controller_ encapsulates the kinematic model of the robot (Ackermann, omnidirectional drive, differential drive, ...) and the controlling algorithm, that makes the robot drive on the desired path (PID controller, "OrthExp" controller, ...). Those two parts are combined in one module, as the variables controlled by the controller can heavily depend on the kinematic model of the robot.
+The _robot controller_ is the path following control algorithm that makes the robot drive on the desired path (PID, OrthExp, HBZ ...). In this system, we provide a dozen of state-of-the-art controllers, and for the details, please visit [Controllers](controllers).
 
 The controller basically takes care of the following tasks:
 
@@ -16,7 +16,7 @@ In the common process cycle, first the controller is asked to compute a new move
 The Unified Move Command
 ------------------------
 
-The move command is stored in a unified format, defined by the class `MoveCommand`. It contains desired direction and velocity, as well rotation (if supported), without defining any model specific variables. Thus the move command can be processed outside of the controller by the [obstacle avoider](Obstacle-Avoider) without knowledge about the used controller, allowing us to define model/controller-independent obstacle avoiders and exchange them easily.
+The move command is stored in a unified format, defined by the class `MoveCommand`. It contains desired direction and speed, as well as rotation (if supported), without defining any model specific variables. Thus, the move command can be processed outside of the controller by the [obstacle avoider](Obstacle-Avoider) without knowledge about the used controller, allowing us to define model/controller-independent obstacle avoiders and exchange them easily.
 
 
 Implement new Controllers
@@ -53,10 +53,14 @@ Furthermore, there are some optional methods that can be implemented, if needed:
  
 ### Integrate the Controller
 
-Once the controller class is implemented, it has to be integrated into the framework. To achieve this, open the file `src/pathfollower.cpp`. There are two things, you have to edit in this file:
+Once the controller class is implemented, it has to be integrated into the framework. To achieve this, . There are two things, you have to edit in this file:
 
- 1. Add your controller to the includes
- 2. Search for the line
+ 1. Register your controller to `controller_factory` by using
+        REGISTER_ROBOT_CONTROLLER(RobotController_my_awesome_controller, my_awesome_controller, my_awesome_collision_avoider);
+    in your `robotcontroller_my_awesome_controller.cpp` file.
+
+ 2. Open the file `launch/follower.launch` and include your controller like 
+        <include file="$(find path_follower)/launch/follower_my_awesome_controller.launch" />
  
         // Choose robot controller
         
