@@ -60,9 +60,9 @@ Once the controller class is implemented, it has to be integrated into the frame
     in your `robotcontroller_my_awesome_controller.cpp` file.
 
  2. Open the file `launch/follower.launch` and include your controller like 
-        <include file="$(find path_follower)/launch/follower_my_awesome_controller.launch" />
+        
  
-        // Choose robot controller
+        <include file="$(find path_follower)/launch/follower_my_awesome_controller.launch" />
         
     in the constructor of the class `PathFollower` and add your controller in the following `if`-block.
     
