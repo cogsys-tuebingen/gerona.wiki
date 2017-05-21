@@ -173,7 +173,7 @@ A graph search is then performed:
 
 ## Exemplary usage in parallel to another planner:
 
-Assuming the ``course_planner_node`` is running with the topic ``plan_path_course``, the high level dummy can be ordered to use the course planner with by changing the _planning_channel_ parameter:
+Assuming the ``course_planner_node`` is running with the topic ``plan_path_course``, the high level dummy can be ordered to use the course planner by changing the _planning_channel_ parameter:
 
 ``rosparam set /highlevel_dummy/planning_channel /plan_path_course``
 
