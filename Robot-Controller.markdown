@@ -1,4 +1,4 @@
-What is a Robot Controller?
+Robot Controller
 ---------------------------
 
 The _robot controller_ is the path following control algorithm that makes the robot drive on the desired path (PID, OrthExp, HBZ ...). In this system, we provide a dozen of state-of-the-art controllers, and for the details, please visit [Controllers](controllers).
