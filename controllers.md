@@ -14,6 +14,10 @@ where "TT" is short for "target tracking". This target tracking feature can be u
 
 The controllers and their compatibilities with different kinematic configurations and special features are described in the next table. 
 
+The controllers `HBZ` and `orthexp` we have developed ourselves. The `HBZ` controller is designed for outdoor high-speed applications with skid-steered drives. It is also compatible with differential drives. For more information, please visit: [HBZ_in_practical_use](http://www.cogsys.cs.uni-tuebingen.de/forschung/outdoor_control/).
+
+The `orthexp` controller is a simple controller compatible with all kinematic configurations. We have used this controller in a robotic competition SICK Robot Day 2014. For more information, please visit: [orthexp_in_a_competition](http://www.cogsys.cs.uni-tuebingen.de/forschung//terminiert/sickRobotDay14/welcome_e.html).
+
 
 ## Kinematic compatibilities and features
 |                    | ackermann     | bi-steerable   | omnidrive | differential | skid-steer | target tracking | reverse driving |
