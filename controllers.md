@@ -12,7 +12,7 @@ The HBZ controller has two implementations:
 
 where "TT" is short for "target tracking". This target tracking feature can be used for tracking of any dynamic object (e.g. another robot). We used it to follow a human jogger outdoors.
 
-The controllers and their compatibilities with different kinematic configurations and special features are described in the next table.
+The controllers and their compatibilities with different kinematic configurations and special features are described in the next table. 
 
 
 ## Kinematic compatibilities and features
