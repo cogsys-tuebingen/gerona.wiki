@@ -26,7 +26,7 @@ A sequence of length ``0`` is used to represent that no path exists.
 Sequences can have arbitrary length, usually switching direction among neighboring entries.
 
 ## Obstacle
-[path_msgs/Obstaces](../../blob/master/path_msgs/msg/Obstacle.msg) is used as feedback information.
+[path_msgs/Obstacles](../../blob/master/path_msgs/msg/Obstacle.msg) is used as feedback information.
 The message represents a single obstacle point on the current path.
 
 ## Planner Options
