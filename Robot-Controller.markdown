@@ -56,7 +56,9 @@ Furthermore, there are some optional methods that can be implemented, if needed:
 Once the controller class is implemented, it has to be integrated into the framework. To achieve this, . There are two things, you have to edit in this file:
 
  1. Register your controller to `controller_factory` by using
+
         REGISTER_ROBOT_CONTROLLER(RobotController_my_awesome_controller, my_awesome_controller, my_awesome_collision_avoider);
+
     in your `robotcontroller_my_awesome_controller.cpp` file.
 
  2. Open the file `launch/follower.launch` and include your controller like 
@@ -64,31 +66,15 @@ Once the controller class is implemented, it has to be integrated into the frame
  
         <include file="$(find path_follower)/launch/follower_my_awesome_controller.launch" />
         
-    in the constructor of the class `PathFollower` and add your controller in the following `if`-block.
-    
-**Example:** Assume, you implemented a new controller for Ackermann robots and you have called it _ackermann_awesome_:
 
-    
-    #include <path_follower/legacy/robotcontroller_ackermann_pid.h>
-    #include <path_follower/controller/robotcontroller_ackermann_awesome.h>  // <-- add this
-    
-    ...
-    
-    // Choose robot controller
-    if (opt_.controller() == "ackermann_pid") {
-        ...
-        controller_ = new RobotController_Ackermann_Pid(this);
-    } else if (opt_.controller() == "ackermann_awesome") {                   // <-- add
-        controller_ = new RobotController_Ackermann_Awesome(this);           // <-- this
-    } else if ...
  
 ### Specialized Launch File
 
-When you add a new controller, make also sure also to add a specialized launch file to the path_follower package, to run the follower with this controller. The file has to be named `follower_CONTROLLER_NAME.launch`. It has to start the path_follower_node and set at least the parameter `controller` to the name of your new controller. See the launch files of the existing controllers for examples.
+The launch file has to be named `follower_CONTROLLER_NAME.launch`. It has to start the path_follower_node and set at least the parameter `controller` to the name of your new controller. See the launch files of the existing controllers for examples.
 
 Once the specialized launch file is set up, you can use the new controller by setting the environment variable `ROBOT_CONTROLLER` before running the navigation launch files. The launch file of your controller will then automatically be used.
 
 Example:
 
-    export ROBOT_CONTROLLER=ackermann_awesome
+    export ROBOT_CONTROLLER=my_awesome_controller
     roslaunch navigation_launch full.launch
