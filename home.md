@@ -65,7 +65,7 @@ The following graphic shows the connection between the different nodes. Blue nod
 
 ### Launch Files
 
-Each of the main packages has one launch file to start its node (with exception of path_follower, which has a separate launch file for each robot controller). Further there is a package _navigation_launch_ that contains several launch files for nodes that are not included in the navigation project (SLAM, laser filter, ...) as well as a few convenience launch files that simply include the launch files of the other packages to start all at once. The important once are:
+Each of the main packages has one launch file to start its node (with exception of path_follower, which has a separate launch file for each robot controller). Furthermore, there is a package _navigation_launch_ that contains several launch files for nodes that are not included in the navigation project (SLAM, laser filter, ...) as well as a few convenience launch files that simply include the launch files of the other packages to start all at once. The important ones are:
 
  * **navigation.launch:** Starts the core of the navigation project. The user has to make sure that external requirements (map, localization) are provided by additional nodes
  * **rviz_controlled.launch:** Starts `navigation.launch` and the highlevel_dummy node of [path_control](path-control). The dummy receives goals from Rviz (set via the "2D Nav Goal" button)
