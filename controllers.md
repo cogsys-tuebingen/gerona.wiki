@@ -13,9 +13,9 @@ The HBZ controller has two implementations:
 where "TT" is short for "target tracking". This target tracking feature can be used for tracking of any dynamic object (e.g. another robot). We used it to follow a human jogger outdoors.
 
 <br>
-The controllers `HBZ` and `orthexp` we have developed ourselves. The `HBZ` controller is designed for outdoor high-speed applications with skid-steered vehicles. It is also compatible with differential drives. For more information, please visit: [HBZ_in_practical_use](http://www.cogsys.cs.uni-tuebingen.de/forschung/outdoor_control/).
+The controllers `HBZ` and `orthexp` we have developed ourselves. The `HBZ` controller is designed for outdoor high-speed applications with skid-steered vehicles. It is also compatible with differential drives. For more information, please visit: [HBZ in practical use](http://www.cogsys.cs.uni-tuebingen.de/forschung/outdoor_control/).
 
-The `orthexp` controller is a simple controller compatible with all kinematic configurations. We have used it in a robotic competition called SICK Robot Day 2014. For more information, please visit: [orthexp_in_a_competition](http://www.cogsys.cs.uni-tuebingen.de/forschung//terminiert/sickRobotDay14/welcome_e.html).
+The `orthexp` controller is a simple controller compatible with all kinematic configurations. We have used it in a robotic competition called SICK Robot Day 2014. For more information, please visit: [orthexp in a robotic competition](http://www.cogsys.cs.uni-tuebingen.de/forschung//terminiert/sickRobotDay14/welcome_e.html).
 <br>
 
 All the controllers and their compatibilities with different kinematic configurations and special features are described in the next table. All the corresponding parameters with their default values and explanations are located here: [Path follower parameters](path-follower-parameters).
