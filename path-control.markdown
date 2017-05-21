@@ -9,7 +9,7 @@ To make the robot drive to some goal point, you have to send this goal via the R
  2. Connect to the "navigate_to_goal" action server (see [ROS wiki](http://wiki.ros.org/actionlib) for more information on the actionlib)
  3. Send the goal pose to the action server.
 
-Everything else is handled automatically by the `path_control_node`, that is the goal is forwarded to the [path planner](path-planner) and the resulting plan is send to the [follower](path-follower). During the whole process, feedback messages are sent back via the action interface, informing about the current status and things like observed obstacles.
+Everything else is handled automatically by the `path_control_node`, that is the goal is forwarded to the [path planner](path-planner) and the resulting plan is sent to the [follower](path-follower). During the whole process, feedback messages are sent back via the action interface, informing about the current status and things like observed obstacles.
 
 
 ## Parameters
