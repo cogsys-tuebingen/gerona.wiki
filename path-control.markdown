@@ -21,7 +21,7 @@ Everything else is handled automatically by the `path_control_node`, that is the
 Sets up action server "navigate_to_goal" to receive goals from high level nodes and send actions to the servers "plan_path" ([path planner](path-planner)) and "follow_path" ([path follower](path-follower)).
 
 ### The navigate_to_goal action server
-Send a action to this server to make the robot drive to the desired goal.
+Send an action to this server to make the robot drive to the desired goal.
 See [path-msgs](path-msgs) for more details.
 
 
