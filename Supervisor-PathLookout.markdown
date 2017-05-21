@@ -28,7 +28,7 @@ There are some parameters to configure the path lookout:
 
 The scale parameters `obstacle_scale_distance` and `obstacle_scale_lifetime` are the base for computing the obstacle weight and thus determine, how fast the robot will stop, if an obstacle appears.
 
-The actual weight is the sum of a distance weight, that increases quadratically, the nearer the obstacle is and a lifetime weight, that increases quadradically, the longer the obstacle is "alive", that is the longer it is observed.
+The actual weight is the sum of a distance weight, that increases quadratically, the nearer the obstacle is and a lifetime weight, that increases quadratically, the longer the obstacle is "alive", i.e. the longer it is observed.
 
 `obstacle_scale_distance` defines the minimum distance at which the distance weight alone exceeds the threshold and `obstacle_scale_lifetime` defines the maximum life time at which the life time weight exceeds the threshold.
 That is any obstacle that is less than `obstacle_scale_distance` meters away or that is longer than `obstacle_scale_lifetime` seconds observed, will immediately stop the robot. Other obstacles may also stop it, if the some of the two components gets too high.
