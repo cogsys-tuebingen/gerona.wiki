@@ -8,7 +8,7 @@ In contrast to the [supervisors](Supervisors) there can only be one active colli
 Currently there are two collision avoiders implemented ([CollisionDetector](Collisison-Detector)) that simply stop the robot, if there is an obstacle right in front of it, by setting the velocity to zero.
 In general the collision avoider can be much more sophisticated and navigate the robot around the obstacle in some way.
 
-**Important:** The [supervisors](Supervisors) are still working, while the collision avoider is changing the move commands. Therefore some collision avoiders may not be compatible with all supervisors. For example the _DistanceToPath_ supervisor, that stops the robot, if it moves too far away from the path, can interrupt an collision avoider that tries to drive around an obstacle (and leaves the blocked path while doing so).
+**Important:** The [supervisors](Supervisors) are still working, while the collision avoider is changing the move commands. Therefore some collision avoiders may not be compatible with all supervisors. For example the _DistanceToPath_ supervisor, that stops the robot, if it moves too far away from the path, can interrupt a collision avoider that tries to drive around an obstacle (and leaves the blocked path while doing so).
 
 
 ## Implement new Collision Avoiders
