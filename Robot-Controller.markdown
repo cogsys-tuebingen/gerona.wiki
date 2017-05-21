@@ -46,7 +46,7 @@ There are three abstract methods, each controller has to implement, one for each
 Furthermore, there are some optional methods that can be implemented, if needed:
 
  * `virtual void initPublisher(ros::Publisher* pub) const`:
-    Initializes the publisher to send `geometry_msgs::Twist` messages to _/cmd_vel_. Overwrite this method, if you need an other message type and/or topic.
+    Initializes the publisher to send `geometry_msgs::Twist` messages to _/cmd_vel_. Overwrite this method, if you need another message type and/or topic.
  * `virtual void start()`: is called when the execution of a new path is started. Can be used for initialization stuff.
  * `virtual void reset()`: is called at several points, if new path is set or movement is aborted.
  * Several methods concerning the behaviour system. Those methods are likely to be removed from the general controller interface in the future.
