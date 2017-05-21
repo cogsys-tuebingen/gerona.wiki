@@ -41,9 +41,9 @@ There are three abstract methods, each controller has to implement, one for each
  * `virtual void publishMoveCommand(const MoveCommand &cmd) const` 
    Takes a move command, converts it to a ROS message and publishes it. Use the publisher stored in `RobotController::cmd_pub_` for publishing. Overwrite `initPublisher()` if the default publisher does not fit for your controller (see below).
  * `virtual void stopMotion()` 
-   Immediately publishes a appropriate command to the robot, that stops any movement. Make sure, that the stop command is really published right away from within this method and not only queued  until the next control cycle.
+   Immediately publishes an appropriate command to the robot, that stops any movement. Make sure that the stop command is really published right away from within this method and not only queued  until the next control cycle.
    
-Further, there are some optional methods that can be implemented, if needed:
+Furthermore, there are some optional methods that can be implemented, if needed:
 
  * `virtual void initPublisher(ros::Publisher* pub) const`:
     Initializes the publisher to send `geometry_msgs::Twist` messages to _/cmd_vel_. Overwrite this method, if you need an other message type and/or topic.
