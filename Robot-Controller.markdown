@@ -8,7 +8,7 @@ The controller basically takes care of the following tasks:
  * Compute a _unified move command_ (see below)
  * Convert the unified command to a model specific command and publishes it on the appropriate
   topic (e.g. a `geometry_msgs::Twist` on /cmd_vel)
- * Provide a "emergency break" functionality that allows other modules to immediately stop the robot, for example if an obstacle was detected.
+ * Provide an "emergency break" functionality that allows other modules to immediately stop the robot, for example if an obstacle was detected.
 
 In the common process cycle, first the controller is asked to compute a new move command. This command is passed to the [obstacle avoider](Obstacle-Avoider), who may modify it to avoid collisions. Finally the (maybe modified) command is passed back to the controller who converts it to a ROS message and publishes it.
 
