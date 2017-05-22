@@ -2,6 +2,7 @@
 
 Common parameters for the Path Follower package are listed here as follows:
 1. [Common parameters](##common-path-follower-parameters)
+2. [Input-scaling controller](##parameters-for-the-input-scaling-controller)
 
 <br>
 ## Common Path Follower Parameters
