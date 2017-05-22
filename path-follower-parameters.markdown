@@ -3,6 +3,17 @@
 Common parameters for the Path Follower package are listed here as follows:
 1. [Common parameters](#common-path-follower-parameters)
 2. [Input-scaling controller](#parameters-for-the-input-scaling-controller)
+3. [Pure pursuit controller](#parameters-for-the-pure-pursuit-controller)
+4. [Stanley controller](#parameters-for-the-stanley-controller)
+5. [Orth-exp controller](#parameters-for-the-orthogonal-exponential-controller)
+6. [PID controller](#parameters-for-the-pid-controller)
+7. [Dynamic Window Approach](#parameters-for-the-dynamic-window-approach)
+8. [Potential field](#parameters-for-the-potential-field-method)
+9. [PBR controller](#parameters-for-the-pbr-controller)
+10. [SLP controller](#parameters-for-the-slp-controller)
+11. [OFC controller](#parameters-for-the-ofc-controller)
+12. [HBZ controller](#parameters-for-the-hbz-controller)
+13. [Local planner](#parameters-for-the-local-planner)
 
 <br>
 ## Common Path Follower Parameters
