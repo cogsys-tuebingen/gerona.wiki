@@ -1,6 +1,10 @@
 # Path Follower Parameters
 
-Common parameters for the Path Follower package are listed here.
+Common parameters for the Path Follower package are listed here as follows:
+1. [Common parameters](##common-path-follower-parameters)
+
+<br>
+## Common Path Follower Parameters
 
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
