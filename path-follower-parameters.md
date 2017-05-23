@@ -15,7 +15,7 @@ Parameters for the Path Follower package are listed here as follows:
 12. [HBZ controller](#parameters-for-the-hbz-controller)
 13. [Local planner](#parameters-for-the-local-planner)
 
-<br>
+
 ## Common Path Follower Parameters
 
 | Name | Type | Default | Description |
