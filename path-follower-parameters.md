@@ -39,7 +39,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~supervisor/distance_to_path/max_dist | double        | 10    | Maximum distance the robot is allowed to depart from the path. If this threshold is exceeded, the distance_to_path superv will abort. |
 | ~supervisor/waypoint_timeout/time     | double        | 30    | If the robot needs more than this time (in seconds), supervisor WaypointTimeout will stop the path execution. |
 
-<br>
 ## Parameters for the Input-scaling controller
 
 | Name | Type | Default | Description |
@@ -84,7 +83,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/unicycle_inputscaling/vehicle_length      | double        | 0.3   | Axis-centre distance. |
 
 
-<br>
 ## Parameters for the Pure Pursuit controller
 
 
@@ -113,7 +111,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/ackermann_purepursuit/vehicle_length      | double        | 0.34  | Axis-centre distance. |
 
 
-<br>
 ## Parameters for the Stanley controller
 
 | Name | Type | Default | Description |
@@ -141,7 +138,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/ackermann_stanley/obst_threshold  | double        | 2     | The threshold at which the obstacles are taken into account. |
 | ~controller/ackermann_stanley/vehicle_length  | double        | 0.3   | Axis-centre distance. |
 
-<br>
 ## Parameters for the Orthogonal-exponential controller
 
 | Name | Type | Default | Description |
@@ -175,7 +171,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/omnidrive_orthexp/look_ahead_dist | double        | 0.5   | Distance in path coordinates in front of the robot. |
 | ~controller/omnidrive_orthexp/max_angular_velocity    | double        | 0.5   |  Maximum angular velocity. |
 
-<br>
 ## Parameters for the PID controller
 
 | Name | Type | Default | Description |
@@ -195,7 +190,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/ackermann_pid/pid/kp      | double        | 1     | Proportional coefficient of the PID controller. |
 | ~controller/ackermann_pid/pid/ta      | double        | 0.03  | Update interval of the PID controller. |
 
-<br>
 ## Parameters for the Dynamic Window Approach
 
 | Name | Type | Default | Description |
@@ -223,7 +217,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/dynamic_window/v_step     | double        | 0.05  | Linear velocity step of the dynamic window. |
 | ~controller/dynamic_window/w_step     | double        | 0.05  | Angular velocity step of the dynamic window. |
 
-<br>
 ## Parameters for the PBR controller
 
 | Name | Type | Default | Description |
@@ -240,7 +233,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/icr_ccw/obst_threshold    | double        | 2     | The threshold at which the obstacles are taken into account. |
 
 
-<br>
 ## Parameters for the SLP controller
 
 | Name | Type | Default | Description |
@@ -261,7 +253,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/kinematic_SLP/theta_a     | double        | 0.785398      | Factor for tuning the transient maneuvers. |
 
 
-<br>
 ## Parameters for the OFC controller
 
 | Name | Type | Default | Description |
@@ -283,8 +274,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/ofc/max_angular_velocity  | double        | 0.5   | Maximum angular velocity. |
 | ~controller/ofc/obst_threshold        | double        | 2     | The threshold at which the obstacles are taken into account. |
 
-
-<br>
 ## Parameters for the Potential Field method
 
 | Name | Type | Default | Description |
@@ -312,8 +301,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~controller/potential_field/obst_threshold    | double        | 2     | The threshold at which the obstacles are taken into account. |
 | ~controller/potential_field/obst_threshold    | double        | 2     | The threshold at which the obstacles are taken into account. |
 
-
-<br>
 ## Parameters for the local planner
 
 | Name | Type | Default | Description |
@@ -341,7 +328,6 @@ Parameters for the Path Follower package are listed here as follows:
 | ~local_planner/use_distance_to_path_constraint        | bool  | 1     | Determines whether the first constraint is used or not. (Distance to global path) |
 | ~local_planner/use_velocity   | bool  | 1     | Determines if the current velocity is used by the local planner |
 
-<br>
 ## Parameters for the HBZ controller
 
 | Name | Type | Default | Description |
