@@ -221,16 +221,16 @@ Parameters for the Path Follower package are listed here as follows:
 
 | Name | Type | Default | Description |
 | ---- | ---- | ------- | ----------- |
-| ~controller/icr_ccw/goal_tolerance    | double        | 0.3   | Minimum distance at which the robot stops in front of the goal. |
-| ~controller/icr_ccw/k1        | double        | 1     | Factor for tuning the angular velocity command. |
-| ~controller/icr_ccw/k2        | double        | 1     | Factor for tuning the angular velocity command. |
-| ~controller/icr_ccw/k_curv    | double        | 0.05  | The curvature factor. If increased, the robot speed decreases, as the curvature increases. |
-| ~controller/icr_ccw/k_g       | double        | 0.4   | The goal position factor. If increased, the robot speed decreases, as it approaches the goal position. |
-| ~controller/icr_ccw/k_o       | double        | 0.3   | The obstacle factor. If increased, the robot speed decreases, as it approaches obstacles. |
-| ~controller/icr_ccw/k_w       | double        | 0.5   | The rotation factor. If increased, the robot speed decreases, as the rotation increases. |
-| ~controller/icr_ccw/look_ahead_dist   | double        | 0.5   | Distance in path coordinates in front of the robot. |
-| ~controller/icr_ccw/max_angular_velocity      | double        | 0.8   | Maximum angular velocity. |
-| ~controller/icr_ccw/obst_threshold    | double        | 2     | The threshold at which the obstacles are taken into account. |
+| ~controller/pbr/goal_tolerance    | double        | 0.3   | Minimum distance at which the robot stops in front of the goal. |
+| ~controller/pbr/k1        | double        | 1     | Factor for tuning the angular velocity command. |
+| ~controller/pbr/k2        | double        | 1     | Factor for tuning the angular velocity command. |
+| ~controller/pbr/k_curv    | double        | 0.05  | The curvature factor. If increased, the robot speed decreases, as the curvature increases. |
+| ~controller/pbr/k_g       | double        | 0.4   | The goal position factor. If increased, the robot speed decreases, as it approaches the goal position. |
+| ~controller/pbr/k_o       | double        | 0.3   | The obstacle factor. If increased, the robot speed decreases, as it approaches obstacles. |
+| ~controller/pbr/k_w       | double        | 0.5   | The rotation factor. If increased, the robot speed decreases, as the rotation increases. |
+| ~controller/pbr/look_ahead_dist   | double        | 0.5   | Distance in path coordinates in front of the robot. |
+| ~controller/pbr/max_angular_velocity      | double        | 0.8   | Maximum angular velocity. |
+| ~controller/pbr/obst_threshold    | double        | 2     | The threshold at which the obstacles are taken into account. |
 
 
 ## Parameters for the SLP controller
