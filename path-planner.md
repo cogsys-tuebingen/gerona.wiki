@@ -7,7 +7,7 @@ If no map is available, only the obstacles are used for planning.
 
 There are three planners available:
 1. [Kinematic Path Planner](#kinematic-path-planner): Performs A* search using car-line kinematics
-2. [Static Planner](#static-planner): Generates a predefined path
+2. [Static Planner](#static-planner): Generates a predefined path, *starting at the goal pose*
 3. [Course Planner](#course-planner): [experimental] Generates longer paths using predefined course lanes.
 
 
@@ -87,6 +87,7 @@ Other kinematic models are also supported, however they are statically compiled.
 
 The node ``static_path_node`` publishes a path that has been defined beforehand.
 The path is specified as a sequence of straight lines and curves, **starting at the goal pose specified in the request**.
+Using RViz, this means that the pre-planned path will start at the user-defined *2d nav goal* (red arrow in the example below.)
 
 The sequence has to be specified as a list ``[<segment_0>, ..., <segment_n>]``.
 A segment ``<segment_i>`` can be one of:
