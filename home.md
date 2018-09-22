@@ -37,10 +37,12 @@ The controller can also be set via the ROS parameter
 
     rosparam set path_follower/controller_type omni_orthexp
 
-Usage
+
+Usage (Simple Interface: The NavigateToGoal Action)
 -----
 
-The simplest interface to use the navigation project from outside (e.g. from some high level control node) is completely provided by the _path_control_node_ of the [path_control](path-control) package.
+The simplest interface to use the navigation project from outside (e.g. from some high level control node) is completely provided by the _path_control_node_ of the [path_control](path-control) package via the `NavigateToGoal` ([path_msgs/action/NavigateToGoal.action](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/NavigateToGoal.action)).
+
 The program that wants to move the robot should only communicate with this package and never send any data directly to path_planner or path_follower. path_control manages the communication between them and reports status changes to the high level node.
 
 To use the navigation package make sure at least the following nodes are running:
@@ -61,7 +63,6 @@ The package [path_control](path-control) contains a node _highlevel_dummy_node_ 
 The following graphic shows the connection between the different nodes. Blue nodes are contained in the navigation project, green and grey nodes have to be provided by the user.
 
 ![navigation_package](https://gitlab.cs.uni-tuebingen.de/uploads/apps/navigation/98c91d194c/navigation_package.png)
-
 
 ### Launch Files
 
@@ -87,6 +88,25 @@ To temporarily select another controller, you can therefore simply set `ROBOT_CO
 This allows you to change the controller without having to modify any launch file.
 
 If `ROBOT_CONTROLLER` is not set, the controller _ackermann_purepursuit_ is used as default.
+
+
+Usage (Fine Grained Interface)
+-----
+
+Instead of using [`NavigateToGoal`](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/NavigateToGoal.action), you can also communicate with the individual subsystems directly. [For that, please have a look at the available actions](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/):
+
+* With [`NavigateToGoal`](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/NavigateToGoal.action) you just specify a [path_msgs/msg/Goal.msg](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/msg/Goal.msg) and the GeRoNa stack will do path planning and following.
+
+* If you only want to use path following, you can directly send a [path_msgs/msg/PathSequence.msg](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/msg/PathSequence.msg) to the [`FollowPath`](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/FollowPath.action) action. 
+This will only use the path follower.
+
+* Similarly, you can use the [`PlanPath`](https://github.com/cogsys-tuebingen/gerona/blob/master/path_msgs/action/PlanPath.action) action to plan a path without following it.
+
+
+----------------------
+
+Alternatively to the simple `NavigateToGoal` action
+
 
 Packages
 --------
