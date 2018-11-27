@@ -9,7 +9,7 @@ The following video demonstrates various supported robot kinematics:
 
 [![GeRoNa: Generic Robot Navigation Video](https://img.youtube.com/vi/Ppdi7dQ7Vzw/0.jpg)](https://www.youtube.com/watch?v=Ppdi7dQ7Vzw)
 
-More Information
+Scientific Details
 -----------
 
 Theoretical background and experimental results can be found in our recently published [GeRoNa paper](
